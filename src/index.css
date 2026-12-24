@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* CAR CRAFT COLOR THEME */
+
+:root {
+  --primary: #ea652c;
+  --white: #ffffff;
+  --black: #000000;
+  --navy: #151b2b;
+  --light-gray: #f5f5f5;
+  --dark-gray: #333333;
+  --soft-orange: #fff0e9;
+  --success: #22a06b;
+}
+
+/* GLOBAL STYLES */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--white);
+  color: var(--black);
+}
