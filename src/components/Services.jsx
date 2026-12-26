@@ -373,6 +373,8 @@ function Services() {
           }
         }
 
+        /* TABLET */
+
         @media (max-width: 1050px) {
           .services-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -384,32 +386,156 @@ function Services() {
           }
         }
 
+        /* MOBILE - TWO CARDS PER ROW */
+
         @media (max-width: 600px) {
           .services-section {
-            padding: 45px 5%;
+            padding: 40px 5%;
           }
 
           .services-heading {
-            margin-bottom: 28px;
+            margin-bottom: 25px;
+          }
+
+          .services-tag {
+            font-size: 10px;
+            padding: 7px 14px;
+          }
+
+          .services-heading h2 {
+            font-size: 23px;
+          }
+
+          .services-heading p {
+            font-size: 11px;
+            line-height: 1.6;
           }
 
           .services-grid {
-            grid-template-columns: 1fr;
-            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .service-card {
+            border-radius: 12px;
           }
 
           .service-image {
-            height: 190px;
+            height: 115px;
+          }
+
+          .service-content {
+            padding: 12px 10px 13px;
+          }
+
+          .service-label {
+            font-size: 8px;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+          }
+
+          .service-content h3 {
+            font-size: 12px;
+            line-height: 1.35;
+            margin-bottom: 7px;
           }
 
           .service-content p {
-            min-height: auto;
+            font-size: 10px;
+            line-height: 1.5;
+            min-height: 75px;
+            margin-bottom: 10px;
+          }
+
+          .service-link {
+            font-size: 10px;
+            padding-top: 9px;
+          }
+
+          .service-link span:last-child {
+            width: 23px;
+            height: 23px;
+            font-size: 14px;
+          }
+
+          .service-number {
+            width: 25px;
+            height: 25px;
+            font-size: 10px;
+            top: 8px;
+            left: 8px;
           }
 
           .services-bottom {
-            margin-top: 28px;
+            margin-top: 25px;
+          }
+
+          .services-bottom p {
+            font-size: 12px;
+          }
+
+          .services-button {
+            padding: 11px 19px;
+            font-size: 11px;
           }
         }
+
+        /* EXTRA SMALL MOBILE */
+
+        @media (max-width: 360px) {
+          .services-grid {
+            gap: 9px;
+          }
+
+          .service-image {
+            height: 100px;
+          }
+
+          .service-content {
+            padding: 10px 8px;
+          }
+
+          .service-content h3 {
+            font-size: 11px;
+          }
+
+          .service-content p {
+            font-size: 9px;
+            min-height: 80px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-width: 950px) and (orientation: landscape) {
+          .services-section {
+            padding: 35px 5%;
+          }
+
+          .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+          }
+
+          .service-image {
+            height: 130px;
+          }
+
+          .service-content {
+            padding: 12px;
+          }
+
+          .service-content h3 {
+            font-size: 13px;
+          }
+
+          .service-content p {
+            font-size: 10px;
+            min-height: 65px;
+          }
+        }
+
+        /* REDUCED MOTION */
 
         @media (prefers-reduced-motion: reduce) {
           .service-card,
@@ -430,7 +556,6 @@ function Services() {
       `}</style>
 
       <div className="services-container">
-
         <div className="services-heading">
           <span className="services-tag">WHAT WE OFFER</span>
 
@@ -447,7 +572,6 @@ function Services() {
         <div className="services-grid">
           {services.map((service) => (
             <div className="service-card" key={service.id}>
-
               <div className="service-image">
                 <img
                   src={service.image}
@@ -474,7 +598,6 @@ function Services() {
                   <span>→</span>
                 </Link>
               </div>
-
             </div>
           ))}
         </div>
@@ -486,7 +609,6 @@ function Services() {
             View All Services <span>→</span>
           </Link>
         </div>
-
       </div>
     </section>
   );

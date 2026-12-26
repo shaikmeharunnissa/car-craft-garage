@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -79,7 +78,7 @@ function HowItWorks() {
           margin: 0;
         }
 
-        /* CIRCLE PROCESS */
+        /* DESKTOP PROCESS */
 
         .how-process {
           display: flex;
@@ -180,6 +179,8 @@ function HowItWorks() {
           margin: auto;
         }
 
+        /* BOTTOM CTA */
+
         .how-bottom {
           text-align: center;
           margin-top: 28px;
@@ -210,6 +211,8 @@ function HowItWorks() {
           transform: translateY(-2px);
         }
 
+        /* TABLET */
+
         @media(max-width: 960px) {
           .how-process {
             flex-wrap: wrap;
@@ -226,52 +229,244 @@ function HowItWorks() {
           }
         }
 
+        /* MOBILE DESIGN */
+
         @media(max-width: 620px) {
           .how-section {
-            padding: 30px 5%;
+            padding: 38px 5%;
           }
 
-          .how-item {
-            width: 47%;
+          .how-heading {
+            margin-bottom: 25px;
           }
 
-          .how-circle {
-            width: 90px;
-            height: 90px;
+          .how-heading > span {
+            font-size: 10px;
+            letter-spacing: 1.5px;
           }
 
-          .how-icon {
-            font-size: 29px;
-          }
-
-          .how-item h3 {
-            font-size: 14px;
-          }
-
-          .how-item p {
-            font-size: 11px;
-            padding: 0 7px;
-          }
-        }
-
-        @media(max-width: 380px) {
           .how-heading h2 {
             font-size: 25px;
           }
 
+          .how-heading p {
+            font-size: 11px;
+            line-height: 1.6;
+            max-width: 300px;
+            margin: auto;
+          }
+
+          /* TWO CARDS PER ROW */
+
+          .how-process {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            align-items: stretch;
+          }
+
+          .how-process::before {
+            display: none;
+          }
+
+          .how-item {
+            width: 100%;
+            min-width: 0;
+            padding: 17px 10px 15px;
+            background: linear-gradient(
+              145deg,
+              rgba(255,255,255,0.09),
+              rgba(255,255,255,0.035)
+            );
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: 0.3s ease;
+          }
+
+          .how-item:active {
+            border-color: #ea652c;
+            transform: translateY(-2px);
+          }
+
+          /* LAST CARD CENTERED */
+
+          .how-item:last-child {
+            grid-column: 1 / -1;
+            width: calc(50% - 7px);
+            justify-self: center;
+          }
+
           .how-circle {
-            width: 78px;
-            height: 78px;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 13px;
+            border-width: 2px;
+            flex-shrink: 0;
+          }
+
+          .how-circle::before {
+            inset: 4px;
           }
 
           .how-icon {
+            font-size: 23px;
+          }
+
+          .how-number {
+            width: 23px;
+            height: 23px;
+            top: -5px;
+            right: -5px;
+            font-size: 9px;
+            border-width: 2px;
+          }
+
+          .how-item h3 {
+            font-size: 12px;
+            line-height: 1.4;
+            margin: 0 0 6px;
+          }
+
+          .how-item p {
+            font-size: 10px;
+            line-height: 1.55;
+            padding: 0;
+            max-width: 180px;
+          }
+
+          /* BOTTOM CTA */
+
+          .how-bottom {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 13px;
+          }
+
+          .how-bottom p {
+            font-size: 11px;
+            line-height: 1.5;
+            margin: 0;
+          }
+
+          .how-btn {
+            width: 100%;
+            max-width: 280px;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 12px 18px;
+            font-size: 12px;
+          }
+        }
+
+        /* SMALL MOBILE */
+
+        @media(max-width: 380px) {
+          .how-section {
+            padding: 30px 4%;
+          }
+
+          .how-process {
+            gap: 10px;
+          }
+
+          .how-item {
+            padding: 14px 8px 12px;
+          }
+
+          .how-circle {
+            width: 56px;
+            height: 56px;
+          }
+
+          .how-icon {
+            font-size: 20px;
+          }
+
+          .how-item h3 {
+            font-size: 11px;
+          }
+
+          .how-item p {
+            font-size: 9px;
+          }
+
+          .how-heading h2 {
+            font-size: 23px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media(max-width: 950px) and (orientation: landscape) {
+          .how-section {
+            padding: 28px 5%;
+          }
+
+          .how-heading {
+            margin-bottom: 22px;
+          }
+
+          .how-heading h2 {
             font-size: 25px;
+          }
+
+          .how-process {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+          }
+
+          .how-process::before {
+            display: none;
+          }
+
+          .how-item {
+            width: 100%;
+          }
+
+          .how-item:last-child {
+            grid-column: auto;
+            width: 100%;
+          }
+
+          .how-circle {
+            width: 65px;
+            height: 65px;
+          }
+
+          .how-icon {
+            font-size: 23px;
+          }
+
+          .how-item h3 {
+            font-size: 12px;
+          }
+
+          .how-item p {
+            font-size: 10px;
+          }
+
+          .how-bottom {
+            margin-top: 20px;
+          }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+          .how-circle,
+          .how-icon,
+          .how-item {
+            transition: none;
           }
         }
       `}</style>
 
       <div className="how-container">
-
         <div className="how-heading">
           <span>OUR PROCESS</span>
           <h2>How It <strong>Works</strong></h2>
@@ -281,22 +476,17 @@ function HowItWorks() {
         </div>
 
         <div className="how-process">
-
           {steps.map((step) => (
             <div className="how-item" key={step.number}>
-
               <div className="how-circle">
                 <span className="how-icon">{step.icon}</span>
                 <span className="how-number">{step.number}</span>
               </div>
 
               <h3>{step.title}</h3>
-
               <p>{step.description}</p>
-
             </div>
           ))}
-
         </div>
 
         <div className="how-bottom">
@@ -308,7 +498,6 @@ function HowItWorks() {
             Get Started →
           </Link>
         </div>
-
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -827,78 +826,481 @@ function AboutPage() {
 
         }
 
-        /* MOBILE */
+        /* MOBILE PORTRAIT */
 
         @media (max-width: 600px) {
 
+          .about-page {
+            width: 100%;
+            overflow-x: hidden;
+          }
+
           .about-page-hero {
-            min-height: 350px;
-            padding: 45px 6%;
+            min-height: 320px;
+            padding: 40px 6%;
+            background-position: center;
+          }
+
+          .about-page-overlay {
+            width: 100%;
+          }
+
+          .hero-label {
+            font-size: 10px;
+            letter-spacing: 2px;
           }
 
           .about-page-overlay h1 {
-            font-size: 32px;
+            font-size: 27px;
+            line-height: 1.25;
+            margin: 14px 0;
           }
 
+          .about-page-overlay > p {
+            font-size: 12px;
+            line-height: 1.7;
+          }
+
+          .about-breadcrumb {
+            gap: 9px;
+            margin-top: 18px;
+            font-size: 11px;
+          }
+
+          /* INTRO */
+
           .about-intro {
-            padding: 40px 5%;
+            padding: 38px 5%;
+          }
+
+          .about-intro-container {
+            grid-template-columns: 1fr;
+            gap: 25px;
+          }
+
+          .about-intro-image {
+            padding: 0 10px 10px 0;
           }
 
           .about-intro-image img {
-            height: 280px;
+            height: 230px;
+            border-radius: 10px;
+          }
+
+          .about-image-badge {
+            padding: 12px 16px;
+            gap: 4px;
+          }
+
+          .about-image-badge strong {
+            font-size: 13px;
+          }
+
+          .about-image-badge span {
+            font-size: 10px;
+          }
+
+          .about-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
           }
 
           .about-intro-content h2 {
-            font-size: 28px;
+            font-size: 25px;
+            line-height: 1.3;
+            margin: 12px 0;
           }
 
+          .about-intro-content p {
+            font-size: 12px;
+            line-height: 1.75;
+            margin-bottom: 10px;
+          }
+
+          .about-explore-btn,
+          .story-button {
+            padding: 11px 17px;
+            font-size: 11px;
+          }
+
+          /* SHOWROOM GALLERY */
+
           .showroom-section {
-            padding: 40px 5%;
+            padding: 38px 5%;
+          }
+
+          .showroom-heading {
+            margin-bottom: 22px;
+          }
+
+          .showroom-heading h2 {
+            font-size: 22px;
+            line-height: 1.3;
+          }
+
+          .showroom-heading p {
+            font-size: 11px;
+            line-height: 1.6;
           }
 
           .showroom-grid {
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
           }
 
           .showroom-card {
-            height: 220px;
+            height: 155px;
+            border-radius: 9px;
           }
 
+          .showroom-card-overlay {
+            padding: 10px;
+          }
+
+          .showroom-card-overlay span {
+            font-size: 9px;
+          }
+
+          .showroom-card-overlay h3 {
+            font-size: 11px;
+            line-height: 1.3;
+            margin-top: 4px;
+          }
+
+          /* STORY */
+
           .about-story {
-            padding: 40px 5%;
+            padding: 38px 5%;
+          }
+
+          .about-story-container {
+            grid-template-columns: 1fr;
+            gap: 22px;
           }
 
           .story-image img {
-            height: 260px;
+            height: 220px;
+            border-radius: 10px;
           }
 
           .story-content h2 {
-            font-size: 28px;
+            font-size: 25px;
+            line-height: 1.3;
+            margin: 12px 0;
           }
 
+          .story-content p {
+            font-size: 12px;
+            line-height: 1.75;
+            margin-bottom: 10px;
+          }
+
+          /* MISSION AND VISION */
+
           .mission-vision {
-            padding: 40px 5%;
+            padding: 38px 5%;
           }
 
           .mission-vision-container {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
           }
+
+          .mission-card,
+          .vision-card {
+            padding: 17px 12px;
+            border-radius: 10px;
+          }
+
+          .mission-icon {
+            font-size: 25px;
+            margin-bottom: 9px;
+          }
+
+          .mission-card h3,
+          .vision-card h3 {
+            font-size: 15px;
+            margin-bottom: 9px;
+          }
+
+          .mission-card p,
+          .vision-card p {
+            font-size: 10px;
+            line-height: 1.65;
+          }
+
+          /* CORE VALUES */
 
           .about-values {
-            padding: 40px 5%;
+            padding: 38px 5%;
           }
 
-          .about-values-grid {
-            grid-template-columns: 1fr;
+          .about-values-heading {
+            margin-bottom: 22px;
           }
 
           .about-values-heading h2 {
-            font-size: 28px;
+            font-size: 25px;
+            margin: 10px 0;
+          }
+
+          .about-values-heading p {
+            font-size: 11px;
+            line-height: 1.6;
+          }
+
+          .about-values-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+          }
+
+          .about-value-card {
+            padding: 17px 10px;
+            border-radius: 10px;
+          }
+
+          .value-icon {
+            width: 43px;
+            height: 43px;
+            font-size: 22px;
+            border-radius: 11px;
+            margin-bottom: 10px;
+          }
+
+          .about-value-card h3 {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 7px;
+          }
+
+          .about-value-card p {
+            font-size: 10px;
+            line-height: 1.6;
+          }
+
+          /* CTA */
+
+          .about-cta {
+            padding: 38px 5%;
+          }
+
+          .about-cta > span {
+            font-size: 10px;
+            letter-spacing: 2px;
+          }
+
+          .about-cta h2 {
+            font-size: 21px;
+            line-height: 1.35;
+            margin: 12px 0;
+          }
+
+          .about-cta p {
+            font-size: 11px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+          }
+
+          .about-cta a {
+            padding: 11px 22px;
+            font-size: 11px;
+          }
+
+        }
+
+        /* EXTRA SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+          .about-page-hero {
+            min-height: 300px;
+            padding: 32px 5%;
+          }
+
+          .about-page-overlay h1 {
+            font-size: 23px;
+          }
+
+          .about-page-overlay > p {
+            font-size: 11px;
+          }
+
+          .about-intro-image img {
+            height: 195px;
+          }
+
+          .about-intro-content h2,
+          .story-content h2 {
+            font-size: 22px;
+          }
+
+          .showroom-card {
+            height: 135px;
+          }
+
+          .showroom-card-overlay h3 {
+            font-size: 10px;
+          }
+
+          .mission-card,
+          .vision-card {
+            padding: 13px 9px;
+          }
+
+          .mission-card h3,
+          .vision-card h3 {
+            font-size: 13px;
+          }
+
+          .mission-card p,
+          .vision-card p {
+            font-size: 9px;
+          }
+
+          .about-value-card {
+            padding: 14px 8px;
+          }
+
+          .about-value-card h3 {
+            font-size: 11px;
+          }
+
+          .about-value-card p {
+            font-size: 9px;
+          }
+
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-width: 950px) and (orientation: landscape) {
+
+          .about-page-hero {
+            min-height: 270px;
+            padding: 30px 7%;
+          }
+
+          .about-page-overlay h1 {
+            font-size: 27px;
+            margin: 10px 0;
+          }
+
+          .about-page-overlay > p {
+            font-size: 11px;
+            max-width: 500px;
+          }
+
+          .about-breadcrumb {
+            margin-top: 12px;
+          }
+
+          .about-intro,
+          .about-story {
+            padding: 30px 6%;
+          }
+
+          .about-intro-container,
+          .about-story-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+          }
+
+          .about-intro-image img {
+            height: 230px;
+          }
+
+          .about-intro-content h2,
+          .story-content h2 {
+            font-size: 23px;
+          }
+
+          .about-intro-content p,
+          .story-content p {
+            font-size: 11px;
+            line-height: 1.6;
+          }
+
+          .showroom-section,
+          .about-values {
+            padding: 32px 6%;
+          }
+
+          .showroom-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+          }
+
+          .showroom-card {
+            height: 145px;
+          }
+
+          .showroom-card-overlay {
+            padding: 9px;
+          }
+
+          .showroom-card-overlay h3 {
+            font-size: 10px;
+          }
+
+          .mission-vision {
+            padding: 32px 6%;
+          }
+
+          .mission-vision-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+          }
+
+          .mission-card,
+          .vision-card {
+            padding: 18px;
+          }
+
+          .about-values-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+          }
+
+          .about-value-card {
+            padding: 15px 9px;
+          }
+
+          .about-value-card h3 {
+            font-size: 12px;
+          }
+
+          .about-value-card p {
+            font-size: 10px;
           }
 
           .about-cta {
-            padding: 42px 5%;
+            padding: 32px 6%;
+          }
+
+        }
+
+        /* SHORT MOBILE LANDSCAPE */
+
+        @media (max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+
+          .about-page-hero {
+            min-height: 230px;
+          }
+
+          .about-intro-image img {
+            height: 190px;
+          }
+
+          .story-image img {
+            height: 180px;
+          }
+
+          .showroom-card {
+            height: 120px;
+          }
+
+          .about-cta {
+            padding: 25px 6%;
           }
 
         }

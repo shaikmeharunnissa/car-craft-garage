@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import carCraftLogo from "../assets/car-craft-circular-logo.jpg";
@@ -904,6 +905,508 @@ function LoginPage() {
             font-size: 12px;
           }
 
+        }
+
+        /* COMPACT TABLET HEIGHT - DESKTOP STYLES ABOVE REMAIN UNCHANGED */
+
+        @media (min-width: 551px) and (max-width: 1000px) {
+          .login-section {
+            min-height: auto;
+          }
+
+          .login-left {
+            min-height: 0;
+            padding: 32px 7%;
+          }
+
+          .login-brand {
+            gap: 12px;
+            margin-bottom: 25px;
+          }
+
+          .brand-logo {
+            width: 58px;
+            height: 58px;
+          }
+
+          .login-brand h2 {
+            font-size: 22px;
+          }
+
+          .login-tag {
+            margin-bottom: 12px;
+            font-size: 10px;
+          }
+
+          .login-left h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+          }
+
+          .login-description {
+            font-size: 12px;
+            line-height: 1.55;
+            margin-bottom: 17px;
+          }
+
+          .login-features {
+            gap: 12px;
+          }
+
+          .login-feature {
+            gap: 11px;
+          }
+
+          .feature-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-size: 15px;
+          }
+
+          .login-feature h4 {
+            font-size: 12px;
+            margin-bottom: 3px;
+          }
+
+          .login-feature p {
+            font-size: 11px;
+          }
+
+          .login-bottom-text {
+            margin-top: 22px;
+            font-size: 9px;
+          }
+
+          .login-right {
+            padding: 28px 25px;
+          }
+
+          .login-card {
+            max-width: 500px;
+            padding: 28px 32px;
+            border-radius: 17px;
+          }
+
+          .login-card-top {
+            margin-bottom: 17px;
+          }
+
+          .login-card-icon {
+            width: 30px;
+            height: 30px;
+          }
+
+          .login-heading {
+            margin-bottom: 20px;
+          }
+
+          .login-heading h2 {
+            font-size: 27px;
+            margin-bottom: 6px;
+          }
+
+          .login-heading p {
+            font-size: 12px;
+            line-height: 1.5;
+          }
+
+          .login-input-group {
+            gap: 7px;
+            margin-bottom: 15px;
+          }
+
+          .login-input-group input {
+            height: 45px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+          }
+
+          .login-options {
+            margin: 3px 0 17px;
+          }
+
+          .login-card .login-btn {
+            min-height: 46px;
+            padding: 11px 16px;
+          }
+
+          .login-register {
+            margin-top: 17px;
+          }
+
+          .login-divider {
+            margin: 17px 0;
+          }
+
+          .login-security {
+            margin-top: 20px;
+            padding-top: 13px;
+          }
+        }
+
+        /* COMPACT MOBILE HEIGHT */
+
+        @media (max-width: 550px) {
+          .login-section {
+            min-height: auto;
+          }
+
+          .login-left {
+            min-height: 0;
+            padding: 25px 20px;
+          }
+
+          .login-left-content {
+            max-width: 100%;
+          }
+
+          .login-brand {
+            gap: 10px;
+            margin-bottom: 20px;
+          }
+
+          .brand-logo {
+            width: 48px;
+            height: 48px;
+            padding: 3px;
+          }
+
+          .login-brand h2 {
+            font-size: 19px;
+            margin-bottom: 3px;
+          }
+
+          .login-brand p {
+            font-size: 8px;
+            letter-spacing: 1.4px;
+          }
+
+          .login-tag {
+            gap: 7px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+          }
+
+          .login-tag span {
+            width: 22px;
+          }
+
+          .login-left h1 {
+            font-size: 29px;
+            line-height: 1.12;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+          }
+
+          .login-description {
+            font-size: 11px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+          }
+
+          .login-features {
+            gap: 10px;
+          }
+
+          .login-feature {
+            gap: 9px;
+          }
+
+          .feature-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 7px;
+            font-size: 13px;
+          }
+
+          .login-feature h4 {
+            font-size: 11px;
+            margin-bottom: 2px;
+          }
+
+          .login-feature p {
+            font-size: 10px;
+            line-height: 1.35;
+          }
+
+          .login-bottom-text {
+            gap: 7px;
+            margin-top: 17px;
+            font-size: 8px;
+            letter-spacing: 1.2px;
+          }
+
+          .login-bottom-text span {
+            width: 18px;
+          }
+
+          .login-right {
+            padding: 20px 12px;
+          }
+
+          .login-card {
+            max-width: 100%;
+            padding: 22px 17px;
+            border-radius: 14px;
+          }
+
+          .login-card-top {
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 9px;
+          }
+
+          .login-card-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            font-size: 16px;
+          }
+
+          .login-heading {
+            margin-bottom: 17px;
+          }
+
+          .login-heading h2 {
+            font-size: 23px;
+            margin-bottom: 5px;
+          }
+
+          .login-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+          }
+
+          .login-input-group {
+            gap: 6px;
+            margin-bottom: 13px;
+          }
+
+          .login-input-group label {
+            font-size: 11px;
+          }
+
+          .login-input-group input {
+            height: 42px;
+            padding: 9px 12px 9px 38px;
+            font-size: 11px;
+            border-radius: 7px;
+          }
+
+          .input-icon {
+            left: 12px;
+            font-size: 14px;
+          }
+
+          .password-wrapper input {
+            padding-right: 55px;
+          }
+
+          .toggle-password {
+            right: 11px;
+            font-size: 10px;
+          }
+
+          .login-options {
+            gap: 8px;
+            margin: 2px 0 15px;
+          }
+
+          .remember-label,
+          .login-options a {
+            font-size: 10px;
+          }
+
+          .remember-label {
+            gap: 6px;
+          }
+
+          .remember-label input {
+            width: 13px;
+            height: 13px;
+          }
+
+          .login-error {
+            padding: 9px;
+            margin-bottom: 12px;
+            font-size: 10px;
+          }
+
+          .login-card .login-btn {
+            min-height: 43px;
+            padding: 10px 14px;
+            font-size: 12px;
+            border-radius: 7px;
+          }
+
+          .login-arrow {
+            font-size: 17px;
+          }
+
+          .login-register {
+            margin-top: 15px;
+            gap: 4px;
+          }
+
+          .login-register p,
+          .login-register a {
+            font-size: 11px;
+          }
+
+          .login-divider {
+            gap: 10px;
+            margin: 15px 0;
+          }
+
+          .back-home {
+            font-size: 11px;
+          }
+
+          .login-security {
+            gap: 6px;
+            margin-top: 17px;
+            padding-top: 12px;
+            font-size: 9px;
+          }
+        }
+
+        /* EXTRA SMALL PHONES */
+
+        @media (max-width: 360px) {
+          .login-left {
+            padding: 21px 16px;
+          }
+
+          .login-brand {
+            margin-bottom: 16px;
+          }
+
+          .login-left h1 {
+            font-size: 26px;
+          }
+
+          .login-description {
+            font-size: 10px;
+          }
+
+          .login-right {
+            padding: 16px 9px;
+          }
+
+          .login-card {
+            padding: 19px 14px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE - KEEP BOTH SECTIONS COMPACT */
+
+        @media (max-width: 900px) and (orientation: landscape) {
+          .login-section {
+            min-height: auto;
+          }
+
+          .login-left {
+            min-height: 0;
+            padding: 18px 6%;
+          }
+
+          .login-brand {
+            margin-bottom: 12px;
+          }
+
+          .brand-logo {
+            width: 42px;
+            height: 42px;
+          }
+
+          .login-tag {
+            margin-bottom: 7px;
+            font-size: 8px;
+          }
+
+          .login-left h1 {
+            font-size: 24px;
+            margin-bottom: 7px;
+          }
+
+          .login-description {
+            font-size: 10px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+          }
+
+          .login-features {
+            gap: 7px;
+          }
+
+          .feature-icon {
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+          }
+
+          .login-feature h4 {
+            font-size: 10px;
+          }
+
+          .login-feature p {
+            font-size: 9px;
+          }
+
+          .login-bottom-text {
+            margin-top: 12px;
+          }
+
+          .login-right {
+            padding: 15px 12px;
+          }
+
+          .login-card {
+            padding: 18px 20px;
+          }
+
+          .login-card-top {
+            margin-bottom: 10px;
+          }
+
+          .login-heading {
+            margin-bottom: 12px;
+          }
+
+          .login-heading h2 {
+            font-size: 21px;
+          }
+
+          .login-input-group {
+            margin-bottom: 10px;
+          }
+
+          .login-input-group input {
+            height: 38px;
+          }
+
+          .login-options {
+            margin-bottom: 11px;
+          }
+
+          .login-card .login-btn {
+            min-height: 39px;
+          }
+
+          .login-register {
+            margin-top: 11px;
+          }
+
+          .login-divider {
+            margin: 11px 0;
+          }
+
+          .login-security {
+            margin-top: 12px;
+            padding-top: 9px;
+          }
         }
 
       `}</style>

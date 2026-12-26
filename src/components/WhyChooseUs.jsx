@@ -59,7 +59,6 @@ function WhyChooseUs() {
       <div className="why-glow why-glow-two"></div>
 
       <div className="why-container">
-
         {/* HEADING */}
         <div className="why-heading">
           <div className="why-subtitle">
@@ -138,11 +137,9 @@ function WhyChooseUs() {
             CAR CRAFT
           </div>
         </div>
-
       </div>
 
       <style>{`
-
         .why-section {
           position: relative;
           width: 100%;
@@ -253,13 +250,11 @@ function WhyChooseUs() {
           padding: 21px 19px 17px;
           display: flex;
           flex-direction: column;
-
           background: linear-gradient(
             145deg,
             rgba(255,255,255,0.12),
             rgba(255,255,255,0.045)
           );
-
           border: 1px solid rgba(255,255,255,0.13);
           border-radius: 17px;
           backdrop-filter: blur(12px);
@@ -569,50 +564,183 @@ function WhyChooseUs() {
           }
         }
 
-        /* MOBILE */
+        /* MOBILE - TWO CARDS PER ROW */
 
         @media (max-width: 600px) {
           .why-section {
-            padding: 40px 5%;
+            padding: 35px 4%;
           }
 
           .why-heading {
-            margin-bottom: 28px;
+            margin-bottom: 24px;
+          }
+
+          .why-subtitle {
+            font-size: 9px;
+            gap: 7px;
+            letter-spacing: 1.3px;
+          }
+
+          .why-subtitle span {
+            width: 18px;
           }
 
           .why-heading h2 {
-            font-size: 28px;
+            font-size: 23px;
+          }
+
+          .why-heading > p {
+            font-size: 11px;
+            line-height: 1.6;
           }
 
           .why-grid {
-            grid-template-columns: 1fr;
-            gap: 16px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
           }
 
           .why-card {
             min-height: 0;
-            padding: 21px 18px 16px;
+            padding: 14px 11px 12px;
+            border-radius: 12px;
+          }
+
+          .why-card-top {
+            margin-bottom: 13px;
+          }
+
+          .why-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+          }
+
+          .why-icon-box span {
+            font-size: 19px;
+          }
+
+          .why-card-number {
+            font-size: 23px;
+          }
+
+          .why-card h3 {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 7px;
+          }
+
+          .why-card p {
+            font-size: 10px;
+            line-height: 1.55;
+          }
+
+          .why-card-bottom {
+            padding-top: 9px;
+            margin-top: 12px;
+          }
+
+          .why-card-bottom > span {
+            font-size: 7px;
+            letter-spacing: 0.5px;
+          }
+
+          .why-card-arrow {
+            width: 21px;
+            height: 21px;
+            font-size: 13px;
+            flex-shrink: 0;
           }
 
           .why-banner {
             flex-direction: column;
             align-items: flex-start;
-            padding: 23px 20px;
-            margin-top: 25px;
+            padding: 20px 16px;
+            margin-top: 22px;
+            gap: 16px;
+          }
+
+          .why-banner-tag {
+            font-size: 8px;
+            letter-spacing: 1px;
           }
 
           .why-banner h3 {
-            font-size: 19px;
+            font-size: 17px;
+            line-height: 1.4;
+          }
+
+          .why-banner p {
+            font-size: 10px;
           }
 
           .why-banner-button {
             width: 100%;
             justify-content: center;
+            padding: 11px 14px;
+            font-size: 11px;
           }
 
           .why-banner-decoration {
-            font-size: 45px;
+            font-size: 40px;
             right: 5%;
+          }
+        }
+
+        /* VERY SMALL MOBILE */
+
+        @media (max-width: 360px) {
+          .why-grid {
+            gap: 9px;
+          }
+
+          .why-card {
+            padding: 12px 9px 10px;
+          }
+
+          .why-card h3 {
+            font-size: 11px;
+          }
+
+          .why-card p {
+            font-size: 9px;
+          }
+
+          .why-card-bottom > span {
+            font-size: 6px;
+          }
+
+          .why-heading h2 {
+            font-size: 21px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-width: 950px) and (orientation: landscape) {
+          .why-section {
+            padding: 30px 4%;
+          }
+
+          .why-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .why-card {
+            min-height: 0;
+            padding: 15px;
+          }
+
+          .why-card h3 {
+            font-size: 13px;
+          }
+
+          .why-card p {
+            font-size: 10px;
+          }
+
+          .why-banner {
+            padding: 20px;
           }
         }
 
@@ -626,7 +754,6 @@ function WhyChooseUs() {
             transition: none;
           }
         }
-
       `}</style>
     </section>
   );

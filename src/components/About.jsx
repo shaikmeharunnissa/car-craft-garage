@@ -9,10 +9,8 @@ function About() {
         <div className="about-glow about-glow-two"></div>
 
         <div className="about-container">
-
           {/* LEFT IMAGE SECTION */}
           <div className="about-image-wrapper">
-
             <div className="about-image-border">
               <img
                 src="https://static.vecteezy.com/system/resources/thumbnails/074/237/251/small/mechanic-inspecting-car-engine-with-digital-icons-for-maintenance-service-health-check-and-protection-future-automotive-technology-photo.jpg"
@@ -34,12 +32,10 @@ function About() {
             </div>
 
             <div className="about-image-decoration"></div>
-
           </div>
 
           {/* RIGHT CONTENT SECTION */}
           <div className="about-content">
-
             <p className="about-subtitle">
               <span></span> ABOUT CAR CRAFT
             </p>
@@ -64,7 +60,6 @@ function About() {
 
             {/* FEATURES */}
             <div className="about-features">
-
               <div className="about-feature">
                 <div className="feature-icon">✓</div>
                 <div>
@@ -96,20 +91,16 @@ function About() {
                   <p>Book your vehicle service easily.</p>
                 </div>
               </div>
-
             </div>
 
             <Link to="/about" className="about-button">
               Explore More <span>→</span>
             </Link>
-
           </div>
-
         </div>
       </section>
 
       <style>{`
-
         .about-section {
           position: relative;
           width: 100%;
@@ -413,7 +404,6 @@ function About() {
         /* TABLET */
 
         @media (max-width: 900px) {
-
           .about-section {
             padding: 55px 6%;
           }
@@ -442,68 +432,267 @@ function About() {
         /* MOBILE */
 
         @media (max-width: 500px) {
-
           .about-section {
-            padding: 40px 5%;
+            padding: 35px 5%;
           }
 
           .about-container {
-            gap: 30px;
+            gap: 25px;
           }
+
+          /* REDUCED IMAGE HEIGHT */
 
           .about-image-wrapper {
-            padding: 12px 15px 25px 10px;
+            padding: 10px 12px 22px 8px;
           }
 
-          .about-main-image {
-            height: 300px;
-          }
-
-          .about-experience {
-            width: 95px;
-            height: 95px;
+          .about-image-border {
+            padding: 4px;
             border-radius: 14px;
           }
 
+          .about-main-image {
+            height: 210px;
+            border-radius: 11px;
+          }
+
+          .about-experience {
+            width: 78px;
+            height: 78px;
+            border-radius: 11px;
+          }
+
           .about-experience h2 {
-            font-size: 30px;
+            font-size: 25px;
           }
 
           .about-experience p {
-            font-size: 8px;
+            font-size: 7px;
+            margin-top: 3px;
           }
 
           .about-image-label {
-            padding: 12px 16px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border-left-width: 3px;
           }
 
           .about-image-label span {
-            font-size: 13px;
+            font-size: 11px;
+            letter-spacing: 1px;
           }
 
           .about-image-label p {
-            font-size: 9px;
+            font-size: 8px;
+            margin-top: 3px;
+          }
+
+          .about-image-decoration {
+            width: 55px;
+            height: 55px;
+            border-radius: 9px;
+          }
+
+          /* CONTENT */
+
+          .about-content {
+            padding: 5px 0;
+          }
+
+          .about-subtitle {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+          }
+
+          .about-subtitle span {
+            width: 20px;
+            height: 2px;
           }
 
           .about-content h2 {
-            font-size: 30px;
+            font-size: 24px;
+            line-height: 1.25;
+            margin-bottom: 14px;
           }
 
           .about-description {
-            font-size: 12px;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 10px;
           }
 
+          /* TWO FEATURES PER ROW */
+
           .about-features {
-            grid-template-columns: 1fr;
-            gap: 10px;
-            margin: 20px 0;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            margin: 17px 0;
           }
 
           .about-feature {
-            padding: 12px;
+            min-width: 0;
+            padding: 10px 8px;
+            gap: 7px;
+            border-radius: 9px;
+          }
+
+          .feature-icon {
+            min-width: 22px;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            font-size: 11px;
+          }
+
+          .about-feature h4 {
+            font-size: 9px;
+            line-height: 1.3;
+            margin: 2px 0 4px;
+          }
+
+          .about-feature p {
+            font-size: 8px;
+            line-height: 1.4;
+          }
+
+          .about-button {
+            padding: 10px 18px;
+            font-size: 11px;
+            gap: 10px;
+          }
+
+          .about-button span {
+            font-size: 17px;
           }
         }
 
+        /* VERY SMALL MOBILE SCREENS */
+
+        @media (max-width: 360px) {
+          .about-main-image {
+            height: 185px;
+          }
+
+          .about-content h2 {
+            font-size: 22px;
+          }
+
+          .about-feature {
+            padding: 9px 6px;
+            gap: 5px;
+          }
+
+          .about-feature h4 {
+            font-size: 8px;
+          }
+
+          .about-feature p {
+            font-size: 7px;
+          }
+
+          .feature-icon {
+            min-width: 19px;
+            width: 19px;
+            height: 19px;
+            font-size: 10px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-width: 950px) and (orientation: landscape) {
+          .about-section {
+            padding: 30px 5%;
+          }
+
+          .about-container {
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 25px;
+            align-items: center;
+          }
+
+          .about-image-wrapper {
+            width: 100%;
+            padding: 10px 15px 20px 8px;
+          }
+
+          .about-main-image {
+            height: 230px;
+          }
+
+          .about-experience {
+            width: 75px;
+            height: 75px;
+          }
+
+          .about-experience h2 {
+            font-size: 25px;
+          }
+
+          .about-experience p {
+            font-size: 7px;
+          }
+
+          .about-image-label {
+            padding: 9px 12px;
+          }
+
+          .about-image-label span {
+            font-size: 11px;
+          }
+
+          .about-image-label p {
+            font-size: 8px;
+          }
+
+          .about-content h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+          }
+
+          .about-description {
+            font-size: 10px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+          }
+
+          .about-subtitle {
+            font-size: 9px;
+            margin-bottom: 10px;
+          }
+
+          .about-features {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+            margin: 13px 0;
+          }
+
+          .about-feature {
+            padding: 8px;
+            gap: 6px;
+          }
+
+          .feature-icon {
+            min-width: 21px;
+            width: 21px;
+            height: 21px;
+            font-size: 10px;
+          }
+
+          .about-feature h4 {
+            font-size: 8px;
+          }
+
+          .about-feature p {
+            font-size: 7px;
+          }
+
+          .about-button {
+            padding: 9px 15px;
+            font-size: 10px;
+          }
+        }
       `}</style>
     </>
   );

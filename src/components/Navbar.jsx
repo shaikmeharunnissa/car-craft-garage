@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 import carCraftLogo from "../assets/car-craft-circular-logo.jpg";
@@ -23,6 +24,15 @@ function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Hide WhatsApp floating button while mobile menu is open
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", menuOpen);
+
+    return () => {
+      document.body.classList.remove("menu-open");
+    };
+  }, [menuOpen]);
 
   return (
     <>
@@ -99,6 +109,7 @@ function Navbar() {
         className={`wow-backdrop ${menuOpen ? "show" : ""}`}
         onClick={closeMenu}
       />
+
       <aside className={`wow-drawer ${menuOpen ? "open" : ""}`}>
         <div className="wow-drawer-top">
           <Link to="/" className="wow-brand" onClick={closeMenu}>
@@ -110,10 +121,12 @@ function Navbar() {
                 className="wow-emblem-img"
               />
             </div>
+
             <div className="wow-title">
               CAR <span>CRAFT</span>
             </div>
           </Link>
+
           <button
             type="button"
             className="wow-close"
@@ -145,7 +158,12 @@ function Navbar() {
           <Link to="/login" className="wow-ghost-btn" onClick={closeMenu}>
             Login
           </Link>
-          <Link to="/get-started" className="wow-cta-btn" onClick={closeMenu}>
+
+          <Link
+            to="/get-started"
+            className="wow-cta-btn"
+            onClick={closeMenu}
+          >
             <span className="wow-cta-label">Get Started</span>
             <span className="wow-cta-arrow">↗</span>
           </Link>
@@ -288,13 +306,13 @@ function Navbar() {
         }
 
         .wow-title {
-  font-size: 52px;
-  font-weight: 900;
-  letter-spacing: 2.5px;
-  line-height: 1.1;
-  color: #f8fafc;
-  white-space: nowrap;
-}
+          font-size: 52px;
+          font-weight: 900;
+          letter-spacing: 2.5px;
+          line-height: 1.1;
+          color: #f8fafc;
+          white-space: nowrap;
+        }
 
         .wow-title span {
           background: linear-gradient(135deg, #ffb07a 0%, #ea652c 55%, #d64612 100%);
@@ -317,7 +335,6 @@ function Navbar() {
           padding: 4px 8px;
           border-radius: 12px;
           background: rgba(249, 247, 247, 0.03);
-          
           min-width: 0;
         }
 
@@ -577,7 +594,7 @@ function Navbar() {
           gap: 8px;
         }
 
-        /* RESPONSIVE */
+        /* RESPONSIVE - ORIGINAL TABLET / LAPTOP RULES */
         @media (max-width: 1520px) {
           .wow-nav {
             gap: 6px;
@@ -628,6 +645,250 @@ function Navbar() {
           .wow-emblem-stage {
             width: 78px;
             height: 78px;
+          }
+        }
+
+        /* =====================================
+           MOBILE PORTRAIT RESPONSIVENESS
+        ===================================== */
+
+        @media (max-width: 768px) {
+          .wow-header {
+            top: 5px;
+            padding: 0 7px;
+          }
+
+          .wow-shell {
+            min-height: 65px;
+            padding: 5px 10px;
+            border-radius: 12px;
+            gap: 8px;
+          }
+
+          .wow-header.is-scrolled .wow-shell {
+            min-height: 60px;
+          }
+
+          .wow-brand {
+            gap: 7px;
+            min-width: 0;
+          }
+
+          .wow-emblem-stage {
+            width: 48px;
+            height: 48px;
+          }
+
+          .wow-title {
+            font-size: 21px;
+            letter-spacing: 1px;
+          }
+
+          .wow-tagline {
+            font-size: 8px;
+            letter-spacing: 1px;
+          }
+
+          .wow-burger {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+          }
+
+          /* MOBILE DRAWER */
+          .wow-drawer {
+            top: 6px;
+            right: 6px;
+            bottom: 6px;
+            width: min(360px, calc(100vw - 12px));
+            padding: 14px;
+            border-radius: 14px;
+            overflow: hidden;
+          }
+
+          .wow-drawer-top {
+            gap: 7px;
+            padding-bottom: 10px;
+          }
+
+          .wow-emblem-stage--drawer {
+            width: 48px;
+            height: 48px;
+          }
+
+          .wow-drawer-top .wow-title {
+            font-size: 21px;
+            letter-spacing: 1px;
+          }
+
+          .wow-close {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+          }
+
+          .wow-drawer-links {
+            gap: 3px;
+            margin: 10px 0;
+            min-height: 0;
+          }
+
+          .wow-drawer-link {
+            padding: 9px 10px;
+            gap: 9px;
+            font-size: 14px;
+            border-radius: 8px;
+          }
+
+          .wow-drawer-link .link-index {
+            font-size: 11px;
+          }
+
+          .wow-drawer-actions {
+            gap: 7px;
+          }
+
+          .wow-drawer-actions .wow-ghost-btn,
+          .wow-drawer-actions .wow-cta-btn {
+            min-height: 39px;
+            height: 39px;
+            font-size: 13px;
+            padding: 0 12px;
+          }
+
+          /* HIDE WHATSAPP WHEN MENU IS OPEN */
+          .menu-open .whatsapp-chat-button {
+            opacity: 0 !important;
+            pointer-events: none !important;
+          }
+        }
+
+        /* =====================================
+           SMALL MOBILE SCREENS
+        ===================================== */
+
+        @media (max-width: 480px) {
+          .wow-shell {
+            min-height: 58px;
+            padding: 5px 8px;
+          }
+
+          .wow-emblem-stage {
+            width: 42px;
+            height: 42px;
+          }
+
+          .wow-title {
+            font-size: 18px;
+            letter-spacing: 0.7px;
+          }
+
+          .wow-tagline {
+            font-size: 7px;
+            letter-spacing: 0.7px;
+          }
+
+          .wow-burger {
+            width: 35px;
+            height: 35px;
+          }
+
+          .wow-drawer {
+            padding: 12px;
+          }
+
+          .wow-emblem-stage--drawer {
+            width: 42px;
+            height: 42px;
+          }
+
+          .wow-drawer-top .wow-title {
+            font-size: 18px;
+          }
+
+          .wow-drawer-link {
+            font-size: 13px;
+            padding: 8px;
+          }
+        }
+
+        /* =====================================
+           MOBILE LANDSCAPE RESPONSIVENESS
+        ===================================== */
+
+        @media (max-width: 950px) and (orientation: landscape) {
+          .wow-header {
+            top: 3px;
+            padding: 0 6px;
+          }
+
+          .wow-shell {
+            min-height: 52px;
+            padding: 4px 9px;
+          }
+
+          .wow-header.is-scrolled .wow-shell {
+            min-height: 48px;
+          }
+
+          .wow-emblem-stage {
+            width: 38px;
+            height: 38px;
+          }
+
+          .wow-title {
+            font-size: 17px;
+            letter-spacing: 0.7px;
+          }
+
+          .wow-tagline {
+            font-size: 7px;
+          }
+
+          .wow-burger {
+            width: 34px;
+            height: 34px;
+          }
+
+          .wow-drawer {
+            top: 5px;
+            bottom: 5px;
+            width: min(380px, 75vw);
+            padding: 10px 14px;
+          }
+
+          .wow-drawer-top {
+            padding-bottom: 7px;
+          }
+
+          .wow-emblem-stage--drawer {
+            width: 36px;
+            height: 36px;
+          }
+
+          .wow-drawer-top .wow-title {
+            font-size: 17px;
+          }
+
+          .wow-drawer-links {
+            margin: 6px 0;
+            gap: 1px;
+          }
+
+          .wow-drawer-link {
+            font-size: 12px;
+            padding: 6px 9px;
+          }
+
+          .wow-drawer-actions {
+            gap: 5px;
+          }
+
+          .wow-drawer-actions .wow-ghost-btn,
+          .wow-drawer-actions .wow-cta-btn {
+            min-height: 34px;
+            height: 34px;
+            font-size: 12px;
           }
         }
       `}</style>

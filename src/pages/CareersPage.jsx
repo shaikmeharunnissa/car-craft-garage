@@ -211,9 +211,7 @@ function CareersPage() {
 
   return (
     <div className="careers-page">
-
       {/* HERO SECTION */}
-
       <section className="careers-hero">
         <div className="career-hero-overlay"></div>
 
@@ -273,7 +271,6 @@ function CareersPage() {
       </section>
 
       {/* INTRODUCTION */}
-
       <section className="careers-intro">
         <div className="career-intro-image">
           <img
@@ -325,7 +322,6 @@ function CareersPage() {
       </section>
 
       {/* WHY JOIN US */}
-
       <section className="join-section" id="why-join">
         <div className="join-heading">
           <span className="career-label">WHY WORK WITH US?</span>
@@ -360,7 +356,6 @@ function CareersPage() {
       </section>
 
       {/* JOB OPENINGS */}
-
       <section className="openings-section" id="openings">
         <div className="openings-heading">
           <span className="career-label">FIND YOUR OPPORTUNITY</span>
@@ -438,21 +433,20 @@ function CareersPage() {
       </section>
 
       {/* APPLICATION MODAL */}
-
       {selectedJob && (
         <div
           className="career-modal-overlay"
-          onClick={() => setSelectedJob(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setSelectedJob(null);
+            }
+          }}
         >
-          <div
-            className="career-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="career-modal">
             <div className="modal-header">
               <div>
                 <span className="career-label">JOIN OUR TEAM</span>
-                <h2>Job Application</h2>
-
+                <h2>Apply for this Position</h2>
                 <p>
                   Applying for: <strong>{selectedJob.title}</strong>
                 </p>
@@ -461,7 +455,7 @@ function CareersPage() {
               <button
                 className="modal-close"
                 onClick={() => setSelectedJob(null)}
-                aria-label="Close application form"
+                type="button"
               >
                 ×
               </button>
@@ -474,9 +468,9 @@ function CareersPage() {
                   <input
                     type="text"
                     name="name"
+                    placeholder="Enter your full name"
                     value={application.name}
                     onChange={handleChange}
-                    placeholder="Enter your full name"
                     required
                   />
                 </div>
@@ -486,9 +480,9 @@ function CareersPage() {
                   <input
                     type="email"
                     name="email"
+                    placeholder="Enter your email"
                     value={application.email}
                     onChange={handleChange}
-                    placeholder="Enter your email"
                     required
                   />
                 </div>
@@ -500,244 +494,206 @@ function CareersPage() {
                   <input
                     type="tel"
                     name="phone"
+                    placeholder="Enter your phone number"
                     value={application.phone}
                     onChange={handleChange}
-                    placeholder="Enter your phone number"
-                    pattern="[0-9]{10}"
-                    maxLength="10"
                     required
                   />
                 </div>
 
                 <div className="form-group">
-                  <label>Experience *</label>
-                  <select
-                    name="experience"
-                    value={application.experience}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="">Select Experience</option>
-                    <option value="Fresher">Fresher</option>
-                    <option value="Less than 1 year">
-                      Less than 1 year
-                    </option>
-                    <option value="1–3 years">1–3 years</option>
-                    <option value="3–5 years">3–5 years</option>
-                    <option value="Above 5 years">
-                      Above 5 years
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              {/* DESIGNATION AND RESUME UPLOAD */}
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label>Designation *</label>
-
-                  <select
+                  <label>Applying For *</label>
+                  <input
+                    type="text"
                     name="designation"
                     value={application.designation}
                     onChange={handleChange}
                     required
-                  >
-                    <option value="">Select Designation</option>
-
-                    {jobs.map((job) => (
-                      <option key={job.id} value={job.title}>
-                        {job.title}
-                      </option>
-                    ))}
-
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label>Upload Resume (Optional)</label>
-
-                  <input
-                    type="file"
-                    name="resumeUpload"
-                    accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                    onChange={handleResumeUpload}
                   />
-
-                  <small className="resume-help">
-                    PDF, DOC or DOCX · Maximum 2 MB
-                  </small>
-
-                  {application.resumeFileName && (
-                    <span className="resume-file-name">
-                      ✓ {application.resumeFileName}
-                    </span>
-                  )}
                 </div>
               </div>
 
               <div className="form-group">
-                <label>Additional Information</label>
-
-                <textarea
-                  name="message"
-                  value={application.message}
+                <label>Experience *</label>
+                <select
+                  name="experience"
+                  value={application.experience}
                   onChange={handleChange}
-                  placeholder="Tell us about yourself..."
-                  rows="3"
-                />
+                  required
+                >
+                  <option value="">Select Experience</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="Less than 1 Year">Less than 1 Year</option>
+                  <option value="1–2 Years">1–2 Years</option>
+                  <option value="3–5 Years">3–5 Years</option>
+                  <option value="5+ Years">5+ Years</option>
+                </select>
               </div>
 
-              <button type="submit" className="submit-application">
-                Submit Application <span>→</span>
+              <div className="form-group">
+                <label>Upload Resume *</label>
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  onChange={handleResumeUpload}
+                  required={!application.resume}
+                />
+
+                <span className="resume-help">
+                  PDF, DOC or DOCX format. Maximum size: 2 MB.
+                </span>
+
+                {application.resumeFileName && (
+                  <span className="resume-file-name">
+                    Selected: {application.resumeFileName}
+                  </span>
+                )}
+              </div>
+
+              <div className="form-group">
+                <label>Additional Message</label>
+                <textarea
+                  name="message"
+                  rows="3"
+                  placeholder="Tell us something about yourself..."
+                  value={application.message}
+                  onChange={handleChange}
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                className="submit-application"
+              >
+                Submit Application →
               </button>
             </form>
           </div>
         </div>
       )}
 
-      {/* CTA */}
-
+      {/* CAREER CTA */}
       <section className="career-cta">
         <div className="career-cta-glow"></div>
 
         <div className="career-cta-content">
-          <span className="career-label">
-            YOUR NEXT CHAPTER STARTS HERE
-          </span>
+          <span className="career-label">YOUR FUTURE STARTS HERE</span>
 
           <h2>
-            Ready to Start
-            <span> Your Journey?</span>
+            Ready to Drive Your Career
+            <span> Forward?</span>
           </h2>
 
           <p>
-            Bring your passion, talent and ideas to a team
-            that believes in growing together.
+            Take the next step and become part of the Car Craft team.
+            Explore our current openings and apply today.
           </p>
 
           <a href="#openings" className="career-btn">
-            View Job Openings <span>→</span>
+            Explore Jobs <span>→</span>
           </a>
         </div>
       </section>
 
-      {/* INLINE CSS */}
-
       <style>{`
-
         .careers-page {
-          font-family: Arial, sans-serif;
-          color: #151b2b;
-          background: #fff;
+          width: 100%;
           overflow: hidden;
+          color: #151b2b;
+          background: #ffffff;
+          font-family: inherit;
         }
 
         .careers-page * {
           box-sizing: border-box;
         }
 
-        .career-label {
-          color: #ea652c;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 2px;
-        }
-
-        /* HERO */
+        /* HERO SECTION */
 
         .careers-hero {
-          min-height: 440px;
           position: relative;
+          min-height: 490px;
           display: flex;
           align-items: center;
-          padding: 55px 8%;
+          padding: 65px 8%;
+          overflow: hidden;
           background:
-            url("https://thumbs.dreamstime.com/b/automobile-repair-service-center-out-focus-backdrop-car-blurred-no-background-auto-lift-mechanics-working-garage-419527867.jpg")
-            center/cover no-repeat;
+            linear-gradient(90deg, rgba(10,17,31,.95), rgba(10,17,31,.5)),
+            url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85");
+          background-size: cover;
+          background-position: center;
         }
 
         .career-hero-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(
-            90deg,
-            rgba(12,18,32,.97) 0%,
-            rgba(12,18,32,.88) 50%,
-            rgba(12,18,32,.35) 100%
-          );
+          background: linear-gradient(90deg, rgba(10,17,31,.5), transparent);
         }
 
         .career-hero-content {
           position: relative;
           z-index: 2;
-          max-width: 690px;
+          max-width: 650px;
           color: white;
-          animation: careerFadeUp .8s ease both;
+          animation: careerFadeUp .7s ease;
         }
 
         .career-eyebrow {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 9px;
           color: #ff986c;
           font-size: 11px;
-          font-weight: bold;
+          font-weight: 800;
           letter-spacing: 2px;
+          margin-bottom: 20px;
         }
 
         .career-eyebrow span {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
+          width: 28px;
+          height: 2px;
           background: #ea652c;
-          box-shadow: 0 0 12px #ea652c;
         }
 
         .careers-hero h1 {
-          font-size: clamp(20px, 4vw, 37px);
+          font-size: clamp(37px, 5vw, 58px);
           line-height: 1.13;
-          margin: 19px 0 14px;
-          font-weight: 800;
+          font-weight: 900;
+          margin: 0 0 19px;
         }
 
         .careers-hero h1 span {
-          color: #ea652c;
+          color: #ff986c;
         }
 
         .careers-hero p {
-          max-width: 570px;
-          color: #d5d9e2;
+          max-width: 520px;
+          color: #d7dce5;
           font-size: 14px;
           line-height: 1.8;
-          margin-bottom: 23px;
+          margin: 0 0 27px;
         }
 
         .career-hero-actions {
           display: flex;
-          gap: 12px;
+          align-items: center;
           flex-wrap: wrap;
+          gap: 13px;
         }
 
-        .career-btn,
-        .career-secondary-btn {
+        .career-btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 12px;
-          padding: 12px 20px;
-          border-radius: 6px;
-          font-size: 12px;
-          font-weight: bold;
-          text-decoration: none;
-          transition: .3s;
-        }
-
-        .career-btn {
-          color: white;
+          padding: 13px 21px;
+          border-radius: 5px;
           background: #ea652c;
-          border: 1px solid #ea652c;
+          color: white;
+          text-decoration: none;
+          font-size: 12px;
+          font-weight: 800;
+          transition: .3s;
         }
 
         .career-btn:hover {
@@ -747,22 +703,28 @@ function CareersPage() {
         }
 
         .career-secondary-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 20px;
+          border: 1px solid rgba(255,255,255,.6);
+          border-radius: 5px;
           color: white;
-          border: 1px solid rgba(255,255,255,.45);
+          text-decoration: none;
+          font-size: 12px;
+          font-weight: 700;
+          transition: .3s;
         }
 
         .career-secondary-btn:hover {
-          color: #151b2b;
           background: white;
+          color: #151b2b;
         }
 
         .career-hero-points {
           display: flex;
-          gap: 30px;
-          margin-top: 30px;
-          padding-top: 17px;
-          border-top: 1px solid rgba(255,255,255,.17);
-          max-width: 480px;
+          gap: 35px;
+          margin-top: 38px;
         }
 
         .career-hero-points div {
@@ -772,33 +734,40 @@ function CareersPage() {
         }
 
         .career-hero-points strong {
-          color: #ff986c;
           font-size: 13px;
+          color: white;
         }
 
         .career-hero-points span {
-          color: #c7ccd6;
           font-size: 10px;
+          color: #bfc7d4;
         }
 
         .career-hero-badge {
           position: absolute;
+          right: 8%;
+          bottom: 45px;
           z-index: 2;
-          right: 7%;
-          bottom: 35px;
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 13px 17px;
-          background: rgba(255,255,255,.12);
-          backdrop-filter: blur(12px);
+          gap: 13px;
+          padding: 15px 20px;
           border: 1px solid rgba(255,255,255,.2);
-          border-radius: 10px;
+          border-radius: 8px;
+          background: rgba(20,29,45,.78);
+          backdrop-filter: blur(10px);
           color: white;
         }
 
         .career-hero-badge > span {
-          font-size: 27px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 42px;
+          height: 42px;
+          border-radius: 7px;
+          background: rgba(234,101,44,.2);
+          font-size: 22px;
         }
 
         .career-hero-badge div {
@@ -812,142 +781,156 @@ function CareersPage() {
         }
 
         .career-hero-badge small {
-          color: #d3d8e1;
+          color: #c4cad4;
           font-size: 10px;
         }
 
-        /* INTRO */
+        /* COMMON LABEL */
+
+        .career-label {
+          display: inline-block;
+          color: #ea652c;
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: 1.8px;
+        }
+
+        /* INTRODUCTION */
 
         .careers-intro {
           display: grid;
           grid-template-columns: 1fr 1fr;
           align-items: center;
-          gap: 50px;
-          padding: 55px 8%;
-          max-width: 1250px;
-          margin: auto;
+          gap: 55px;
+          padding: 75px 8%;
+          background: #fff;
         }
 
         .career-intro-image {
-          height: 285px;
           position: relative;
-          border-radius: 12px;
+          height: 340px;
           overflow: hidden;
-          box-shadow: 0 12px 30px rgba(0,0,0,.12);
+          border-radius: 10px;
+          background: #e9edf2;
         }
 
         .career-intro-image img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: .5s;
-        }
-
-        .career-intro-image:hover img {
-          transform: scale(1.05);
+          display: block;
         }
 
         .intro-image-caption {
           position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          padding: 22px 18px 15px;
-          color: white;
-          background: linear-gradient(transparent, rgba(10,15,25,.9));
+          left: 18px;
+          right: 18px;
+          bottom: 18px;
           display: flex;
           flex-direction: column;
           gap: 5px;
+          padding: 15px;
+          border-radius: 6px;
+          color: white;
+          background: rgba(15,23,39,.85);
         }
 
         .intro-image-caption span {
           color: #ff986c;
-          font-size: 10px;
-          font-weight: bold;
+          font-size: 9px;
+          font-weight: 900;
           letter-spacing: 2px;
         }
 
         .intro-image-caption strong {
-          font-size: 16px;
+          font-size: 14px;
         }
 
         .career-intro-content h2 {
-          font-size: clamp(27px, 3vw, 37px);
-          margin: 12px 0;
+          margin: 12px 0 15px;
+          color: #151b2b;
+          font-size: clamp(28px, 3vw, 38px);
           line-height: 1.2;
         }
 
         .career-intro-content h2 span {
+          display: block;
           color: #ea652c;
         }
 
         .career-intro-content > p {
-          color: #737987;
+          color: #737d8b;
           font-size: 13px;
-          line-height: 1.8;
+          line-height: 1.9;
+          margin: 0 0 20px;
         }
 
         .intro-features {
           display: flex;
           flex-direction: column;
-          gap: 11px;
-          margin: 19px 0;
+          gap: 12px;
+          margin-bottom: 22px;
         }
 
         .intro-features div {
           display: flex;
           align-items: center;
           gap: 10px;
+          color: #303b4c;
           font-size: 12px;
-          color: #3d4553;
+          font-weight: 700;
         }
 
-        .intro-features span {
-          width: 21px;
-          height: 21px;
+        .intro-features div span {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
-          background: #ea652c;
+          width: 21px;
+          height: 21px;
           border-radius: 50%;
-          font-size: 11px;
-          font-weight: bold;
+          background: #fff0e9;
+          color: #ea652c;
+          font-size: 12px;
+          flex-shrink: 0;
         }
 
         .intro-link {
-          color: #ea652c;
-          text-decoration: none;
-          font-size: 12px;
-          font-weight: bold;
           display: inline-flex;
-          gap: 10px;
           align-items: center;
+          gap: 10px;
+          color: #ea652c;
+          font-size: 12px;
+          font-weight: 800;
+          text-decoration: none;
         }
 
-        .intro-link:hover {
-          color: #151b2b;
+        .intro-link span {
+          transition: .3s;
         }
 
-        /* WHY JOIN */
+        .intro-link:hover span {
+          transform: translateX(5px);
+        }
+
+        /* WHY JOIN US */
 
         .join-section {
-          padding: 48px 7%;
-          text-align: center;
+          padding: 70px 8%;
           background: #f6f7f9;
-          position: relative;
         }
 
-        .join-heading {
+        .join-heading,
+        .openings-heading {
           max-width: 650px;
-          margin: 0 auto 28px;
+          margin: 0 auto 35px;
+          text-align: center;
         }
 
         .join-heading h2,
         .openings-heading h2 {
-          font-size: clamp(25px, 3vw, 34px);
-          margin: 10px 0;
           color: #151b2b;
+          font-size: clamp(28px, 3vw, 37px);
+          margin: 12px 0;
         }
 
         .join-heading h2 span,
@@ -957,240 +940,208 @@ function CareersPage() {
 
         .join-heading p,
         .openings-heading p {
-          color: #737987;
-          font-size: 12px;
+          color: #7a8390;
+          font-size: 13px;
           line-height: 1.7;
+          margin: 0;
         }
 
         .join-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 17px;
-          max-width: 1150px;
-          margin: auto;
         }
 
         .join-card {
-          text-align: left;
-          padding: 22px 18px;
-          background: white;
-          border-radius: 10px;
-          border: 1px solid #eceef2;
-          box-shadow: 0 5px 18px rgba(20,28,45,.04);
           position: relative;
+          min-width: 0;
           overflow: hidden;
-          transition: .3s;
-        }
-
-        .join-card::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 0;
-          height: 3px;
-          background: #ea652c;
+          padding: 23px 20px;
+          border: 1px solid #eceef2;
+          border-radius: 9px;
+          background: white;
           transition: .3s;
         }
 
         .join-card:hover {
-          transform: translateY(-6px);
-          border-color: rgba(234,101,44,.3);
-          box-shadow: 0 12px 26px rgba(20,28,45,.09);
-        }
-
-        .join-card:hover::before {
-          width: 100%;
+          transform: translateY(-5px);
+          border-color: #ea652c;
+          box-shadow: 0 12px 30px rgba(20,30,50,.08);
         }
 
         .join-card-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          margin-bottom: 16px;
+          margin-bottom: 20px;
         }
 
         .join-number {
-          color: #d6d9df;
+          color: #cbd0d8;
           font-size: 12px;
-          font-weight: bold;
+          font-weight: 900;
         }
 
         .join-icon {
-          width: 48px;
-          height: 48px;
           display: flex;
-          justify-content: center;
           align-items: center;
+          justify-content: center;
+          width: 47px;
+          height: 47px;
+          border-radius: 8px;
           background: #fff0e9;
-          border-radius: 12px;
           font-size: 23px;
-          transition: .3s;
-        }
-
-        .join-card:hover .join-icon {
-          background: #ea652c;
-          transform: rotate(-6deg);
         }
 
         .join-card h3 {
+          color: #151b2b;
           font-size: 15px;
           margin: 0 0 9px;
-          color: #151b2b;
         }
 
         .join-card p {
-          color: #737987;
+          color: #7c8491;
           font-size: 11px;
           line-height: 1.7;
           margin: 0;
         }
 
         .join-card-line {
-          width: 30px;
+          width: 35px;
           height: 3px;
+          margin-top: 20px;
           border-radius: 5px;
           background: #ea652c;
-          margin-top: 16px;
         }
 
-        /* JOB OPENINGS - 3 CARDS PER ROW */
+        /* JOB OPENINGS */
 
         .openings-section {
-          padding: 52px 7%;
+          padding: 75px 8%;
           background: white;
-        }
-
-        .openings-heading {
-          text-align: center;
-          max-width: 650px;
-          margin: 0 auto 28px;
         }
 
         .jobs-container {
-          max-width: 1150px;
-          margin: auto;
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 15px;
+          gap: 20px;
         }
 
         .job-card {
-          padding: 17px;
-          background: white;
-          border: 1px solid #e9ebef;
-          border-radius: 10px;
-          box-shadow: 0 5px 20px rgba(20,28,45,.045);
-          transition: .3s;
           position: relative;
-          overflow: hidden;
+          display: flex;
+          flex-direction: column;
           min-width: 0;
+          padding: 23px;
+          overflow: hidden;
+          border: 1px solid #e9ebef;
+          border-radius: 9px;
+          background: white;
+          transition: .3s;
         }
 
         .job-card::after {
           content: "";
           position: absolute;
-          bottom: 0;
           left: 0;
-          height: 3px;
-          width: 0;
+          top: 0;
+          width: 4px;
+          height: 0;
           background: #ea652c;
           transition: .3s;
         }
 
         .job-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(234,101,44,.4);
-          box-shadow: 0 12px 28px rgba(20,28,45,.09);
+          border-color: #f1a17f;
+          box-shadow: 0 12px 30px rgba(20,30,50,.08);
         }
 
         .job-card:hover::after {
-          width: 100%;
+          height: 100%;
         }
 
         .job-card-header {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          margin-bottom: 12px;
           gap: 8px;
+          margin-bottom: 17px;
         }
 
         .job-icon {
-          width: 39px;
-          height: 39px;
           display: flex;
           align-items: center;
           justify-content: center;
+          width: 43px;
+          height: 43px;
+          border-radius: 8px;
           background: #fff0e9;
-          border-radius: 10px;
-          font-size: 20px;
+          font-size: 21px;
         }
 
         .job-type {
-          background: #eaf8ef;
-          color: #269354;
-          padding: 5px 9px;
+          padding: 6px 9px;
           border-radius: 20px;
+          background: #edf8f1;
+          color: #269354;
           font-size: 9px;
-          font-weight: bold;
-          white-space: nowrap;
+          font-weight: 800;
         }
 
         .job-department {
+          align-self: flex-start;
+          padding: 5px 8px;
+          border-radius: 4px;
+          background: #fff4ef;
           color: #ea652c;
           font-size: 9px;
-          font-weight: bold;
-          text-transform: uppercase;
-          letter-spacing: 1px;
+          font-weight: 800;
         }
 
         .job-card h3 {
           color: #151b2b;
-          font-size: 15px;
+          font-size: 16px;
           line-height: 1.4;
-          margin: 7px 0;
-          min-height: 42px;
+          margin: 12px 0 9px;
         }
 
         .job-description {
-          color: #737987;
-          font-size: 10px;
-          line-height: 1.6;
-          min-height: 64px;
-          margin: 0 0 10px;
+          min-height: 55px;
+          color: #7a8390;
+          font-size: 11px;
+          line-height: 1.7;
+          margin: 0 0 16px;
         }
 
         .job-details {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 8px;
-          padding: 11px 0;
-          border-top: 1px solid #eef0f3;
-          border-bottom: 1px solid #eef0f3;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+          margin-bottom: 18px;
         }
 
         .job-details div {
           display: flex;
           align-items: center;
-          gap: 7px;
-          color: #555e6c;
+          gap: 8px;
+          color: #657080;
           font-size: 10px;
           overflow-wrap: anywhere;
         }
 
         .job-details div span:first-child {
-          font-size: 12px;
+          flex-shrink: 0;
         }
 
         .apply-btn {
-          width: 100%;
-          margin-top: 12px;
-          padding: 9px;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 10px;
+          width: 100%;
+          margin-top: auto;
+          padding: 11px;
           border: none;
           border-radius: 6px;
           background: #ea652c;
@@ -1562,12 +1513,15 @@ function CareersPage() {
             font-size: 26px;
           }
 
+          /* BENEFITS: TWO CARDS PER ROW */
+
           .join-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
           }
 
           .join-card {
+            min-width: 0;
             padding: 15px 12px;
           }
 
@@ -1579,23 +1533,64 @@ function CareersPage() {
 
           .join-card h3 {
             font-size: 12px;
+            overflow-wrap: anywhere;
           }
 
           .join-card p {
             font-size: 10px;
           }
 
+          /* JOB OPENINGS: TWO CARDS PER ROW */
+
           .jobs-container {
-            grid-template-columns: 1fr;
-            gap: 13px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
           }
 
           .job-card {
-            padding: 17px;
+            min-width: 0;
+            padding: 12px;
+          }
+
+          .job-icon {
+            width: 35px;
+            height: 35px;
+            font-size: 17px;
+          }
+
+          .job-type {
+            padding: 5px 6px;
+            font-size: 8px;
+          }
+
+          .job-department {
+            font-size: 8px;
+            overflow-wrap: anywhere;
+          }
+
+          .job-card h3 {
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
           }
 
           .job-description {
             min-height: 0;
+            font-size: 10px;
+            line-height: 1.55;
+          }
+
+          .job-details {
+            gap: 7px;
+          }
+
+          .job-details div {
+            font-size: 9px;
+          }
+
+          .apply-btn {
+            padding: 9px 5px;
+            font-size: 10px;
           }
 
           .career-modal {
@@ -1616,6 +1611,8 @@ function CareersPage() {
           }
         }
 
+        /* SMALL MOBILE */
+
         @media(max-width: 360px) {
           .careers-hero h1 {
             font-size: 29px;
@@ -1626,8 +1623,41 @@ function CareersPage() {
             align-items: flex-start;
           }
 
+          /* Keep benefits in two columns */
           .join-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+          }
+
+          .join-card {
+            padding: 12px 9px;
+          }
+
+          .join-card h3 {
+            font-size: 11px;
+          }
+
+          .join-card p {
+            font-size: 9px;
+          }
+
+          /* Keep job cards in two columns */
+          .jobs-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+          }
+
+          .job-card {
+            padding: 10px;
+          }
+
+          .job-card h3 {
+            font-size: 11px;
+          }
+
+          .job-description,
+          .job-details div {
+            font-size: 9px;
           }
 
           .career-hero-points {
@@ -1635,6 +1665,90 @@ function CareersPage() {
           }
         }
 
+        /* MOBILE LANDSCAPE */
+
+        @media(max-width: 950px) and (orientation: landscape) {
+          .careers-hero {
+            min-height: 320px;
+            padding: 35px 6%;
+          }
+
+          .careers-hero h1 {
+            font-size: 32px;
+          }
+
+          .careers-hero p {
+            max-width: 500px;
+            font-size: 11px;
+          }
+
+          .career-hero-points {
+            margin-top: 18px;
+          }
+
+          .careers-intro {
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            padding: 35px 5%;
+          }
+
+          .career-intro-image {
+            height: 230px;
+          }
+
+          .join-section,
+          .openings-section {
+            padding: 35px 5%;
+          }
+
+          .join-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .jobs-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .join-card {
+            padding: 14px;
+          }
+
+          .job-card {
+            padding: 14px;
+          }
+
+          .career-modal {
+            max-height: 85vh;
+          }
+        }
+
+        /* SHORT LANDSCAPE SCREENS */
+
+        @media(max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+          .careers-hero {
+            min-height: 280px;
+            padding-top: 25px;
+            padding-bottom: 25px;
+          }
+
+          .career-hero-points {
+            margin-top: 12px;
+          }
+
+          .career-hero-badge {
+            display: none;
+          }
+
+          .career-intro-image {
+            height: 190px;
+          }
+
+          .join-section,
+          .openings-section {
+            padding-top: 28px;
+            padding-bottom: 28px;
+          }
+        }
       `}</style>
     </div>
   );

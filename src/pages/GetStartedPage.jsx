@@ -812,6 +812,368 @@ function GetStartedPage() {
           }
         }
 
+        /* COMPACT TABLET HEIGHT */
+
+        @media (min-width: 551px) and (max-width: 900px) {
+          .getstarted-hero {
+            min-height: 300px;
+            padding: 38px 6%;
+          }
+
+          .getstarted-hero-content h1 {
+            font-size: 30px;
+            margin: 12px 0;
+          }
+
+          .getstarted-hero-content p {
+            font-size: 12px;
+            line-height: 1.55;
+            margin-bottom: 16px;
+          }
+
+          .getstarted-hero-btn {
+            padding: 10px 18px;
+            font-size: 12px;
+          }
+
+          .getstarted-container {
+            padding: 30px 5%;
+          }
+
+          .getstarted-heading {
+            margin-bottom: 20px;
+          }
+
+          .getstarted-heading h2 {
+            font-size: 28px;
+            margin: 7px 0;
+          }
+
+          .getstarted-heading p {
+            font-size: 12px;
+          }
+
+          .getstarted-layout {
+            gap: 16px;
+          }
+
+          .getstarted-info {
+            padding: 17px;
+          }
+
+          .getstarted-info-image {
+            height: 145px;
+            padding: 14px;
+            margin-bottom: 15px;
+          }
+
+          .getstarted-info-image h3 {
+            font-size: 17px;
+          }
+
+          .getstarted-info > h3 {
+            font-size: 17px;
+            margin-bottom: 13px;
+          }
+
+          .getstarted-benefit {
+            gap: 10px;
+            margin-bottom: 12px;
+          }
+
+          .getstarted-benefit > span {
+            min-width: 24px;
+            height: 24px;
+          }
+
+          .getstarted-form-card {
+            padding: 20px;
+          }
+
+          .getstarted-form-card > h3 {
+            font-size: 19px;
+          }
+
+          .getstarted-form-subtitle {
+            margin-bottom: 15px;
+          }
+
+          .getstarted-form-grid {
+            gap: 12px;
+          }
+
+          .getstarted-field {
+            gap: 6px;
+            margin-bottom: 12px;
+          }
+
+          .getstarted-field input,
+          .getstarted-field select,
+          .getstarted-field textarea {
+            padding: 10px 11px;
+          }
+
+          .getstarted-field textarea {
+            min-height: 70px;
+          }
+
+          .getstarted-submit {
+            padding: 11px;
+          }
+        }
+
+        /* COMPACT MOBILE HEIGHT */
+
+        @media (max-width: 550px) {
+          .getstarted-hero {
+            min-height: 285px;
+            padding: 30px 6%;
+          }
+
+          .getstarted-hero-content > span {
+            font-size: 10px;
+            letter-spacing: 2px;
+          }
+
+          .getstarted-hero-content h1 {
+            font-size: 29px;
+            line-height: 1.12;
+            margin: 10px 0;
+          }
+
+          .getstarted-hero-content p {
+            font-size: 11px;
+            line-height: 1.5;
+            margin: 0 0 14px;
+          }
+
+          .getstarted-hero-btn {
+            gap: 9px;
+            padding: 9px 15px;
+            font-size: 11px;
+          }
+
+          .getstarted-container {
+            padding: 24px 5%;
+          }
+
+          .getstarted-heading {
+            margin-bottom: 16px;
+          }
+
+          .getstarted-heading > span {
+            font-size: 9px;
+          }
+
+          .getstarted-heading h2 {
+            font-size: 22px;
+            margin: 6px 0;
+          }
+
+          .getstarted-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+          }
+
+          .getstarted-layout {
+            gap: 13px;
+          }
+
+          .getstarted-info {
+            padding: 13px;
+            border-radius: 10px;
+          }
+
+          .getstarted-info-image {
+            height: 125px;
+            padding: 11px;
+            margin-bottom: 12px;
+          }
+
+          .getstarted-info-image span {
+            font-size: 10px;
+          }
+
+          .getstarted-info-image h3 {
+            font-size: 15px;
+            line-height: 1.25;
+            margin-top: 4px;
+          }
+
+          .getstarted-info > h3 {
+            font-size: 16px;
+            margin-bottom: 11px;
+          }
+
+          .getstarted-benefit {
+            gap: 9px;
+            margin-bottom: 10px;
+          }
+
+          .getstarted-benefit > span {
+            min-width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            font-size: 11px;
+          }
+
+          .getstarted-benefit h4 {
+            font-size: 11px;
+            margin: 1px 0 3px;
+          }
+
+          .getstarted-benefit p {
+            font-size: 10px;
+            line-height: 1.35;
+          }
+
+          .getstarted-service-link {
+            font-size: 11px;
+            margin-top: 2px;
+          }
+
+          .getstarted-form-card {
+            padding: 15px 12px;
+            border-radius: 10px;
+          }
+
+          .getstarted-form-card > h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+          }
+
+          .getstarted-form-subtitle {
+            font-size: 10px;
+            margin-bottom: 13px;
+          }
+
+          .getstarted-success {
+            padding: 9px;
+            font-size: 10px;
+            margin-bottom: 12px;
+          }
+
+          .getstarted-field {
+            gap: 5px;
+            margin-bottom: 10px;
+          }
+
+          .getstarted-field label {
+            font-size: 10px;
+          }
+
+          .getstarted-field input,
+          .getstarted-field select,
+          .getstarted-field textarea {
+            box-sizing: border-box;
+            padding: 9px 10px;
+            font-size: 11px;
+            border-radius: 6px;
+          }
+
+          .getstarted-field textarea {
+            min-height: 62px;
+          }
+
+          .getstarted-submit {
+            padding: 10px;
+            font-size: 11px;
+          }
+
+          .getstarted-submit span {
+            font-size: 14px;
+          }
+
+          .getstarted-note {
+            font-size: 9px;
+            line-height: 1.4;
+            margin-top: 9px;
+          }
+        }
+
+        /* EXTRA SMALL PHONES */
+
+        @media (max-width: 360px) {
+          .getstarted-hero {
+            min-height: 265px;
+            padding: 25px 5%;
+          }
+
+          .getstarted-hero-content h1 {
+            font-size: 26px;
+          }
+
+          .getstarted-container {
+            padding: 20px 4%;
+          }
+
+          .getstarted-info-image {
+            height: 110px;
+          }
+
+          .getstarted-form-card {
+            padding: 13px 10px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-width: 900px) and (orientation: landscape) {
+          .getstarted-hero {
+            min-height: 235px;
+            padding: 22px 6%;
+          }
+
+          .getstarted-hero-content h1 {
+            font-size: 27px;
+            margin: 8px 0;
+          }
+
+          .getstarted-hero-content p {
+            font-size: 11px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            max-width: 560px;
+          }
+
+          .getstarted-hero-btn {
+            padding: 8px 14px;
+          }
+
+          .getstarted-container {
+            padding-top: 20px;
+            padding-bottom: 20px;
+          }
+
+          .getstarted-heading {
+            margin-bottom: 14px;
+          }
+
+          .getstarted-info-image {
+            height: 105px;
+          }
+
+          .getstarted-info {
+            padding: 13px;
+          }
+
+          .getstarted-benefit {
+            margin-bottom: 8px;
+          }
+
+          .getstarted-form-card {
+            padding: 16px;
+          }
+
+          .getstarted-field {
+            margin-bottom: 9px;
+          }
+
+          .getstarted-field textarea {
+            min-height: 55px;
+          }
+        }
+
       `}</style>
     </>
   );

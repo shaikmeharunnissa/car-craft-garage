@@ -9,21 +9,18 @@ function FinancialAnalysisPage() {
   // =====================================
 
   const financialData = {
-    // ANNUAL NET PROFITS
     annualNetProfits: {
       "2023-2024": 1500000,
       "2024-2025": 3050000,
       "2025-2026": 2640000,
     },
 
-    // ANNUAL REVENUE
     annualRevenue: {
       "2023-2024": 5500000,
       "2024-2025": 12000000,
       "2025-2026": 7000000,
     },
 
-    // MONTHLY PROFIT DATA
     monthlyProfitData: {
       "2023-2024": [
         90000, 110000, 100000, 145000, 130000, 105000,
@@ -190,11 +187,11 @@ function FinancialAnalysisPage() {
           <h3>{selectedYear}</h3>
         </div>
 
-        {/* SUMMARY CARDS - ORDER: REVENUE, EXPENSES, PROFIT */}
+        {/* SUMMARY CARDS */}
 
         <div className="summary-grid">
 
-          {/* 1. ANNUAL REVENUE */}
+          {/* ANNUAL REVENUE */}
 
           <div className="summary-card revenue-summary">
             <div className="summary-top">
@@ -206,7 +203,7 @@ function FinancialAnalysisPage() {
             <p>Total revenue for {selectedYear}</p>
           </div>
 
-          {/* 2. ANNUAL EXPENSES */}
+          {/* ANNUAL EXPENSES */}
 
           <div className="summary-card expense-summary">
             <div className="summary-top">
@@ -218,7 +215,7 @@ function FinancialAnalysisPage() {
             <p>Total expenses for {selectedYear}</p>
           </div>
 
-          {/* 3. ANNUAL NET PROFIT */}
+          {/* ANNUAL NET PROFIT */}
 
           <div className="summary-card profit-summary">
             <div className="summary-top">
@@ -232,7 +229,7 @@ function FinancialAnalysisPage() {
 
         </div>
 
-        {/* THREE FINANCIAL CARDS */}
+        {/* FINANCIAL DETAILS */}
 
         <div className="financial-details-grid">
 
@@ -289,7 +286,7 @@ function FinancialAnalysisPage() {
 
           </div>
 
-          {/* TOTAL REVENUE BY SERVICES */}
+          {/* REVENUE BY SERVICES */}
 
           <div className="detail-card total-card revenue-total-card">
 
@@ -325,7 +322,7 @@ function FinancialAnalysisPage() {
 
           </div>
 
-          {/* TOTAL EXPENSES */}
+          {/* EXPENSES */}
 
           <div className="detail-card total-card expenses-total-card">
 
@@ -753,7 +750,7 @@ function FinancialAnalysisPage() {
           border-top: 3px solid #527fc4;
         }
 
-        /* THREE FINANCIAL CARDS */
+        /* FINANCIAL DETAILS */
 
         .financial-details-grid {
           max-width: 1150px;
@@ -1134,8 +1131,27 @@ function FinancialAnalysisPage() {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
 
+          .profit-summary {
+            grid-column: 1 / -1;
+          }
+
           .insights-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .insight-card {
+            min-width: 0;
+            padding: 16px 13px;
+          }
+
+          .insight-card h3 {
+            font-size: 12px;
+            overflow-wrap: anywhere;
+          }
+
+          .insight-card p {
+            font-size: 9px;
           }
         }
 
@@ -1210,30 +1226,81 @@ function FinancialAnalysisPage() {
             width: 100%;
           }
 
+          /* Annual revenue and expenses side by side. */
+
           .summary-grid {
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
           }
 
           .summary-card {
-            padding: 19px;
+            min-width: 0;
+            padding: 13px 11px;
+          }
+
+          .summary-top > span {
+            font-size: 8px;
+            letter-spacing: .5px;
+          }
+
+          .summary-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
           }
 
           .summary-card h3 {
-            font-size: 24px;
+            margin: 14px 0 6px;
+            font-size: clamp(15px, 4vw, 20px);
           }
 
+          .summary-card p {
+            font-size: 10px;
+            line-height: 1.4;
+          }
+
+          /* Annual net profit full width. */
+
+          .profit-summary {
+            grid-column: 1 / -1;
+          }
+
+          /* Monthly profits full width.
+             Revenue and expenses side by side. */
+
           .financial-details-grid {
-            grid-template-columns: 1fr;
-            gap: 13px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
           }
 
           .monthly-card {
-            grid-column: auto;
+            grid-column: 1 / -1;
           }
 
           .detail-card {
-            padding: 18px;
+            min-width: 0;
+            padding: 13px 10px;
+          }
+
+          .detail-heading {
+            gap: 5px;
+            margin-bottom: 16px;
+          }
+
+          .detail-heading h3 {
+            font-size: 13px;
+            overflow-wrap: anywhere;
+          }
+
+          .detail-heading .section-label {
+            font-size: 8px;
+            letter-spacing: .7px;
+          }
+
+          .detail-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 15px;
           }
 
           .monthly-chart {
@@ -1249,21 +1316,82 @@ function FinancialAnalysisPage() {
             font-size: 7px;
           }
 
+          .total-display {
+            padding: 8px 0 13px;
+          }
+
+          .total-circle {
+            width: 43px;
+            height: 43px;
+            font-size: 20px;
+            margin-bottom: 10px;
+          }
+
+          .total-display p {
+            font-size: 9px;
+            line-height: 1.4;
+          }
+
           .total-display h2 {
-            font-size: 25px;
+            font-size: clamp(13px, 3.5vw, 18px);
+          }
+
+          .total-info {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 5px;
+            padding: 9px 0;
+          }
+
+          .total-info strong {
+            font-size: 10px;
+            text-align: left;
+          }
+
+          .total-description {
+            font-size: 8px;
+            line-height: 1.45;
           }
 
           .section-heading h2 {
             font-size: 22px;
           }
 
+          /* All three insight cards side by side. */
+
           .insights-grid {
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
           }
 
           .insight-card {
-            padding: 18px;
+            min-width: 0;
+            padding: 13px 9px;
+          }
+
+          .insight-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 17px;
+            margin-bottom: 11px;
+          }
+
+          .insight-number {
+            top: 10px;
+            right: 9px;
+            font-size: 9px;
+          }
+
+          .insight-card h3 {
+            font-size: 10px;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+          }
+
+          .insight-card p {
+            font-size: 8px;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
           }
 
           .financial-cta {
@@ -1294,6 +1422,46 @@ function FinancialAnalysisPage() {
 
           .monthly-bar-label {
             font-size: 6px;
+          }
+
+          .summary-card {
+            padding: 11px 8px;
+          }
+
+          .summary-top > span {
+            font-size: 7px;
+          }
+
+          .summary-card h3 {
+            font-size: 14px;
+          }
+
+          .detail-card {
+            padding: 11px 8px;
+          }
+
+          .detail-heading h3 {
+            font-size: 11px;
+          }
+
+          .total-display h2 {
+            font-size: 12px;
+          }
+
+          .insights-grid {
+            gap: 5px;
+          }
+
+          .insight-card {
+            padding: 11px 7px;
+          }
+
+          .insight-card h3 {
+            font-size: 9px;
+          }
+
+          .insight-card p {
+            font-size: 7px;
           }
         }
 

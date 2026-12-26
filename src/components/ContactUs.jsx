@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import emailjs from "@emailjs/browser";
@@ -388,35 +389,13 @@ function ContactUs() {
                     required
                   >
                     <option value="">Choose a service</option>
-
-                    <option value="General Service">
-                      General Service
-                    </option>
-
-                    <option value="Oil Change">
-                      Oil Change
-                    </option>
-
-                    <option value="Engine Repair">
-                      Engine Repair
-                    </option>
-
-                    <option value="Brake Service">
-                      Brake Service
-                    </option>
-
-                    <option value="AC Repair">
-                      AC Repair
-                    </option>
-
-                    <option value="Car Wash">
-                      Car Wash
-                    </option>
-
-                    <option value="Wheel Alignment">
-                      Wheel Alignment
-                    </option>
-
+                    <option value="General Service">General Service</option>
+                    <option value="Oil Change">Oil Change</option>
+                    <option value="Engine Repair">Engine Repair</option>
+                    <option value="Brake Service">Brake Service</option>
+                    <option value="AC Repair">AC Repair</option>
+                    <option value="Car Wash">Car Wash</option>
+                    <option value="Wheel Alignment">Wheel Alignment</option>
                     <option value="Battery Replacement">
                       Battery Replacement
                     </option>
@@ -636,6 +615,7 @@ function ContactUs() {
           margin-bottom: 13px;
           position: relative;
           z-index: 1;
+          min-width: 0;
         }
 
         .info-icon {
@@ -651,6 +631,7 @@ function ContactUs() {
           border-radius: 9px;
           font-size: 16px;
           transition: 0.3s;
+          flex-shrink: 0;
         }
 
         .info-item:hover .info-icon {
@@ -743,6 +724,7 @@ function ContactUs() {
 
         /* FORM BOX */
         .contact-form-box {
+          min-width: 0;
           background: linear-gradient(
             145deg,
             #ffffff,
@@ -783,6 +765,7 @@ function ContactUs() {
           font-size: 13px;
           margin-bottom: 20px;
           border-left: 4px solid #22c55e;
+          overflow-wrap: anywhere;
         }
 
         /* FORM FIELDS */
@@ -796,6 +779,7 @@ function ContactUs() {
           display: flex;
           flex-direction: column;
           margin-bottom: 12px;
+          min-width: 0;
         }
 
         .form-group label {
@@ -809,6 +793,7 @@ function ContactUs() {
         .form-group select,
         .form-group textarea {
           width: 100%;
+          min-width: 0;
           box-sizing: border-box;
           padding: 9px 11px;
           border: 1px solid #e0e2e8;
@@ -958,50 +943,345 @@ function ContactUs() {
           }
         }
 
-        /* MOBILE */
+        /* MOBILE PORTRAIT */
         @media (max-width: 600px) {
           .contact-section {
-            padding: 30px 4%;
+            padding: 25px 4%;
+          }
+
+          .contact-container {
+            width: 100%;
           }
 
           .contact-heading {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            padding: 0 5px;
+          }
+
+          .contact-label {
+            font-size: 9px;
+            gap: 7px;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+          }
+
+          .contact-label span {
+            width: 17px;
           }
 
           .contact-heading h2 {
-            font-size: 25px;
+            font-size: clamp(21px, 6vw, 25px);
+            line-height: 1.25;
+          }
+
+          .contact-heading > p {
+            font-size: 11px;
+            line-height: 1.6;
+            max-width: 360px;
+            margin: 0 auto;
+          }
+
+          .contact-content {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
           }
 
           .contact-info,
           .contact-form-box {
-            padding: 19px 16px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 17px 14px;
+            border-radius: 13px;
+          }
+
+          .info-tag {
+            font-size: 9px;
+            margin-bottom: 7px;
+          }
+
+          .contact-info h3,
+          .contact-form-box h3 {
+            font-size: 17px;
+          }
+
+          .info-description {
+            font-size: 11px;
+            margin-bottom: 14px;
+          }
+
+          .info-item {
+            align-items: flex-start;
+            gap: 9px;
+            margin-bottom: 12px;
+          }
+
+          .info-icon {
+            width: 32px;
+            min-width: 32px;
+            height: 32px;
+            font-size: 14px;
+            border-radius: 8px;
+          }
+
+          .info-item h4 {
+            font-size: 11px;
+          }
+
+          .info-item p,
+          .contact-info-link {
+            font-size: 10px;
+            line-height: 1.5;
+          }
+
+          .contact-social {
+            margin-top: 13px;
+            padding-top: 11px;
+          }
+
+          .contact-social h4 {
+            font-size: 12px;
+          }
+
+          .social-links {
+            gap: 9px;
+          }
+
+          .social-links a {
+            width: 29px;
+            height: 29px;
+            font-size: 12px;
+          }
+
+          .contact-decoration {
+            font-size: 36px;
+            bottom: -10px;
+          }
+
+          .form-heading > span {
+            font-size: 9px;
+            letter-spacing: 1px;
+          }
+
+          .contact-form-box > .form-heading > p {
+            font-size: 11px;
+            margin-bottom: 13px;
+          }
+
+          .success-message {
+            padding: 10px;
+            font-size: 11px;
+            margin-bottom: 13px;
           }
 
           .form-row {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 0;
+          }
+
+          .form-group {
+            margin-bottom: 10px;
+          }
+
+          .form-group label {
+            font-size: 10px;
+            margin-bottom: 4px;
+          }
+
+          .form-group input,
+          .form-group select,
+          .form-group textarea {
+            padding: 10px;
+            font-size: 12px;
+            border-radius: 6px;
+          }
+
+          .form-group textarea {
+            min-height: 65px;
           }
 
           .contact-submit-btn {
             width: 100%;
+            padding: 11px 15px;
+            font-size: 11px;
+            gap: 10px;
           }
 
           .contact-bottom {
             flex-direction: column;
             align-items: flex-start;
-            padding: 18px;
-            margin-top: 16px;
+            gap: 12px;
+            padding: 16px;
+            margin-top: 14px;
+            border-radius: 12px;
+          }
+
+          .bottom-label {
+            font-size: 9px;
+            letter-spacing: 1px;
+          }
+
+          .contact-bottom h3 {
+            font-size: 17px;
+          }
+
+          .contact-bottom p {
+            font-size: 10px;
+            line-height: 1.5;
           }
 
           .contact-bottom a {
             width: 100%;
-            justify-content: center;
             box-sizing: border-box;
+            justify-content: center;
+            padding: 10px 14px;
+            font-size: 11px;
           }
 
           .bottom-decoration {
             right: 5%;
-            font-size: 65px;
+            bottom: -18px;
+            font-size: 55px;
+          }
+        }
+
+        /* EXTRA SMALL MOBILE */
+        @media (max-width: 380px) {
+          .contact-section {
+            padding: 22px 3%;
+          }
+
+          .contact-heading h2 {
+            font-size: 21px;
+          }
+
+          .contact-info,
+          .contact-form-box {
+            padding: 15px 12px;
+          }
+
+          .info-item {
+            gap: 7px;
+          }
+
+          .info-icon {
+            width: 29px;
+            min-width: 29px;
+            height: 29px;
+            font-size: 13px;
+          }
+
+          .contact-info-link {
+            font-size: 9px;
+          }
+
+          .form-group input,
+          .form-group select,
+          .form-group textarea {
+            font-size: 11px;
+          }
+
+          .contact-bottom {
+            padding: 14px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+        @media (max-width: 950px) and (orientation: landscape) {
+          .contact-section {
+            padding: 22px 4%;
+          }
+
+          .contact-heading {
+            margin-bottom: 16px;
+          }
+
+          .contact-heading h2 {
+            font-size: 23px;
+          }
+
+          .contact-content {
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+            gap: 12px;
+            align-items: start;
+          }
+
+          .contact-info,
+          .contact-form-box {
+            min-width: 0;
+            padding: 15px;
+          }
+
+          .contact-info h3,
+          .contact-form-box h3 {
+            font-size: 16px;
+          }
+
+          .info-item {
+            gap: 8px;
+            margin-bottom: 9px;
+          }
+
+          .info-icon {
+            width: 30px;
+            min-width: 30px;
+            height: 30px;
+            font-size: 13px;
+          }
+
+          .info-item p,
+          .contact-info-link {
+            font-size: 10px;
+          }
+
+          .form-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+          }
+
+          .form-group {
+            margin-bottom: 9px;
+          }
+
+          .form-group input,
+          .form-group select,
+          .form-group textarea {
+            padding: 8px;
+            font-size: 11px;
+          }
+
+          .contact-submit-btn {
+            padding: 9px 14px;
+          }
+
+          .contact-bottom {
+            padding: 14px 17px;
+            margin-top: 13px;
+          }
+        }
+
+        /* VERY SHORT LANDSCAPE SCREENS */
+        @media (max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+          .contact-section {
+            padding-top: 16px;
+            padding-bottom: 16px;
+          }
+
+          .contact-heading h2 {
+            font-size: 21px;
+          }
+
+          .contact-heading > p {
+            font-size: 10px;
+          }
+
+          .contact-info,
+          .contact-form-box {
+            padding: 12px;
+          }
+
+          .contact-bottom {
+            padding: 12px 15px;
           }
         }
 

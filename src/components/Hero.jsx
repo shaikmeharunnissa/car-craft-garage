@@ -5,16 +5,13 @@ import carVideo from "../assets/car-background.mp4";
 function Hero() {
   return (
     <section className="hero-section">
-
       {/* BACKGROUND DECORATION */}
       <div className="hero-glow"></div>
       <div className="hero-pattern"></div>
 
       <div className="hero-container">
-
         {/* LEFT SIDE - INTRODUCTION */}
         <div className="hero-content">
-
           <div className="hero-tag">
             <span className="tag-line"></span>
             <span>WELCOME TO CAR CRAFT</span>
@@ -40,7 +37,6 @@ function Hero() {
 
           {/* HIGHLIGHTS */}
           <div className="hero-highlights">
-
             <div className="hero-highlight">
               <span>✓</span>
               Expert Technicians
@@ -55,12 +51,10 @@ function Hero() {
               <span>✓</span>
               Trusted Car Care
             </div>
-
           </div>
 
           {/* BUTTONS */}
           <div className="hero-buttons">
-
             <Link to="/get-started" className="hero-primary">
               BOOK YOUR SERVICE
               <span>↗</span>
@@ -70,7 +64,6 @@ function Hero() {
               EXPLORE SERVICES
               <span>→</span>
             </Link>
-
           </div>
 
           {/* BOTTOM LABEL */}
@@ -78,27 +71,24 @@ function Hero() {
             <span></span>
             YOUR JOURNEY STARTS HERE
           </div>
-
         </div>
 
         {/* RIGHT SIDE - VIDEO */}
         <div className="hero-video-section">
-
           <div className="video-decoration video-decoration-one"></div>
           <div className="video-decoration video-decoration-two"></div>
 
           <div className="hero-video-frame">
-
             <video
-  className="hero-video"
-  controls
-  loop
-  playsInline
-  preload="auto"
->
-  <source src={carVideo} type="video/mp4" />
-  Your browser does not support the video tag.
-</video>
+              className="hero-video"
+              controls
+              loop
+              playsInline
+              preload="auto"
+            >
+              <source src={carVideo} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
 
             <div className="video-overlay"></div>
 
@@ -110,13 +100,8 @@ function Hero() {
 
             {/* VIDEO BOTTOM TEXT */}
             <div className="video-caption">
-
-              
-
               <div className="video-caption-line"></div>
-
             </div>
-
           </div>
 
           {/* FLOATING BADGE */}
@@ -133,14 +118,11 @@ function Hero() {
           <div className="hero-video-number">
             01 <span>/ 01</span>
           </div>
-
         </div>
-
       </div>
 
       {/* BOTTOM STRIP */}
       <div className="hero-bottom-strip">
-
         <div>
           <span className="strip-orange"></span>
           PROFESSIONAL VEHICLE CARE
@@ -149,11 +131,9 @@ function Hero() {
         <div>
           QUALITY · TRUST · PERFORMANCE
         </div>
-
       </div>
 
       <style>{`
-
         /* MAIN SECTION */
 
         .hero-section {
@@ -226,7 +206,7 @@ function Hero() {
           align-items: center;
           gap: 12px;
           margin-bottom: 25px;
-          color:  #ea652c;
+          color: #ea652c;
           font-size: 21px;
           font-weight: 900;
           letter-spacing: 3px;
@@ -651,10 +631,9 @@ function Hero() {
           }
         }
 
-        /* LAPTOP */
+        /* LAPTOP - EXISTING STYLES */
 
         @media (max-width: 1200px) {
-
           .hero-section {
             padding-left: 4%;
             padding-right: 4%;
@@ -675,13 +654,11 @@ function Hero() {
           .hero-floating-badge {
             left: -10px;
           }
-
         }
 
-        /* TABLET */
+        /* TABLET - EXISTING STYLES */
 
         @media (max-width: 900px) {
-
           .hero-section {
             padding: 55px 5% 85px;
           }
@@ -716,126 +693,415 @@ function Hero() {
           .hero-floating-badge {
             left: -15px;
           }
-
         }
 
-        /* MOBILE */
+        /* MOBILE PORTRAIT */
 
         @media (max-width: 550px) {
-
           .hero-section {
-            padding: 45px 20px 85px;
+            min-height: auto;
+            padding: 32px 16px 75px;
           }
 
           .hero-container {
-            gap: 40px;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            min-height: auto;
           }
 
           .hero-content {
+            width: 100%;
+            max-width: 100%;
             text-align: left;
           }
 
           .hero-tag {
             font-size: 9px;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+            letter-spacing: 1.5px;
+            gap: 8px;
+            margin-bottom: 13px;
+          }
+
+          .tag-line {
+            width: 23px;
           }
 
           .hero-content h1 {
-            font-size: 43px;
-            letter-spacing: -1.5px;
+            font-size: clamp(30px, 9vw, 38px);
+            line-height: 1.08;
+            letter-spacing: -1.2px;
+          }
+
+          .hero-heading-line {
+            width: 55px;
+            height: 3px;
+            margin: 16px 0 13px;
           }
 
           .hero-description {
-            font-size: 12px;
-            line-height: 1.85;
+            max-width: 100%;
+            margin-bottom: 17px;
+            font-size: 11px;
+            line-height: 1.7;
           }
 
           .hero-highlights {
-            gap: 12px;
+            gap: 10px 13px;
+            margin-bottom: 20px;
           }
 
           .hero-highlight {
-            font-size: 10px;
+            gap: 5px;
+            font-size: 9px;
           }
 
+          .hero-highlight span {
+            width: 16px;
+            height: 16px;
+            font-size: 9px;
+          }
+
+          /* KEEP BOTH BUTTONS SIDE BY SIDE */
+
           .hero-buttons {
-            flex-direction: column;
+            display: flex;
+            flex-direction: row;
             align-items: stretch;
+            flex-wrap: nowrap;
+            gap: 8px;
+            width: 100%;
           }
 
           .hero-primary,
           .hero-secondary {
-            width: 100%;
+            flex: 1;
+            width: 50%;
+            min-width: 0;
+            min-height: 43px;
+            padding: 0 7px;
+            gap: 5px;
+            font-size: 8px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+          }
+
+          .hero-primary span {
+            font-size: 14px;
+          }
+
+          .hero-secondary span {
+            font-size: 14px;
           }
 
           .hero-bottom-label {
-            margin-top: 30px;
+            margin-top: 23px;
+            gap: 7px;
+            font-size: 8px;
+            letter-spacing: 1.2px;
           }
+
+          .hero-bottom-label span {
+            width: 19px;
+          }
+
+          /* VIDEO */
 
           .hero-video-section {
             width: 100%;
+            max-width: 100%;
             padding: 8px;
           }
 
           .hero-video-frame {
-            height: 320px;
-            border-radius: 14px;
+            height: 240px;
+            border-radius: 13px;
           }
 
           .video-top-label {
-            top: 15px;
-            left: 15px;
-            font-size: 8px;
+            top: 12px;
+            left: 12px;
+            gap: 6px;
+            padding: 8px 10px;
+            font-size: 7px;
+            letter-spacing: 0.8px;
+          }
+
+          .live-dot {
+            width: 6px;
+            height: 6px;
           }
 
           .video-caption {
-            left: 18px;
-            bottom: 22px;
+            left: 15px;
+            right: 15px;
+            bottom: 18px;
           }
 
           .video-caption h3 {
-            font-size: 27px;
+            font-size: 17px;
           }
 
+          .video-caption-line {
+            width: 35px;
+            height: 2px;
+          }
+
+          /* FLOATING BADGE */
+
           .hero-floating-badge {
-            left: -5px;
-            bottom: 45px;
-            padding: 10px 13px;
+            left: 0;
+            bottom: 35px;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 9px;
           }
 
           .badge-icon {
-            width: 32px;
-            height: 32px;
+            width: 27px;
+            height: 27px;
+            font-size: 15px;
           }
 
           .hero-floating-badge h4 {
-            font-size: 10px;
+            font-size: 9px;
           }
 
           .hero-floating-badge p {
-            font-size: 7px;
+            font-size: 6px;
+            letter-spacing: 0.5px;
           }
 
           .hero-video-number {
-            right: 15px;
-            bottom: -10px;
+            right: 12px;
+            bottom: -9px;
+            font-size: 15px;
           }
 
+          .hero-video-number span {
+            font-size: 9px;
+          }
+
+          .video-decoration {
+            width: 65px;
+            height: 65px;
+          }
+
+          /* BOTTOM STRIP */
+
           .hero-bottom-strip {
-            padding: 0 20px;
-            font-size: 8px;
+            min-height: 38px;
+            padding: 0 16px;
+            font-size: 7px;
             letter-spacing: 0.5px;
+          }
+
+          .hero-bottom-strip div {
+            gap: 6px;
           }
 
           .hero-bottom-strip div:last-child {
             display: none;
           }
 
+          .strip-orange {
+            width: 13px;
+          }
         }
 
-        @media (prefers-reduced-motion: reduce) {
+        /* SMALL MOBILE SCREENS */
 
+        @media (max-width: 360px) {
+          .hero-section {
+            padding-left: 12px;
+            padding-right: 12px;
+          }
+
+          .hero-content h1 {
+            font-size: 29px;
+          }
+
+          .hero-description {
+            font-size: 10px;
+          }
+
+          .hero-highlight {
+            font-size: 8px;
+          }
+
+          .hero-buttons {
+            gap: 6px;
+          }
+
+          .hero-primary,
+          .hero-secondary {
+            padding: 0 4px;
+            font-size: 7px;
+            letter-spacing: 0;
+          }
+
+          .hero-video-frame {
+            height: 210px;
+          }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-width: 950px) and (orientation: landscape) {
+          .hero-section {
+            min-height: auto;
+            padding: 25px 4% 65px;
+          }
+
+          .hero-container {
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 20px;
+            min-height: auto;
+          }
+
+          .hero-content {
+            max-width: 100%;
+          }
+
+          .hero-tag {
+            font-size: 9px;
+            letter-spacing: 1.2px;
+            gap: 7px;
+            margin-bottom: 10px;
+          }
+
+          .tag-line {
+            width: 20px;
+          }
+
+          .hero-content h1 {
+            font-size: clamp(25px, 4vw, 34px);
+            line-height: 1.05;
+            letter-spacing: -1px;
+          }
+
+          .hero-heading-line {
+            width: 45px;
+            height: 3px;
+            margin: 12px 0;
+          }
+
+          .hero-description {
+            font-size: 10px;
+            line-height: 1.55;
+            margin-bottom: 12px;
+          }
+
+          .hero-highlights {
+            gap: 7px 10px;
+            margin-bottom: 14px;
+          }
+
+          .hero-highlight {
+            font-size: 8px;
+          }
+
+          .hero-highlight span {
+            width: 15px;
+            height: 15px;
+            font-size: 8px;
+          }
+
+          .hero-buttons {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 7px;
+          }
+
+          .hero-primary,
+          .hero-secondary {
+            flex: 1;
+            min-width: 0;
+            min-height: 38px;
+            padding: 0 7px;
+            gap: 5px;
+            font-size: 7px;
+            letter-spacing: 0;
+            white-space: nowrap;
+          }
+
+          .hero-primary span,
+          .hero-secondary span {
+            font-size: 13px;
+          }
+
+          .hero-bottom-label {
+            margin-top: 15px;
+            font-size: 7px;
+            letter-spacing: 1px;
+          }
+
+          .hero-video-section {
+            width: 100%;
+            max-width: 100%;
+            padding: 8px;
+          }
+
+          .hero-video-frame {
+            height: clamp(190px, 48vh, 280px);
+            border-radius: 12px;
+          }
+
+          .video-top-label {
+            top: 10px;
+            left: 10px;
+            padding: 7px 9px;
+            font-size: 7px;
+          }
+
+          .video-caption {
+            left: 14px;
+            bottom: 15px;
+          }
+
+          .hero-floating-badge {
+            left: -2px;
+            bottom: 30px;
+            padding: 7px 9px;
+            gap: 7px;
+          }
+
+          .badge-icon {
+            width: 25px;
+            height: 25px;
+            font-size: 14px;
+          }
+
+          .hero-floating-badge h4 {
+            font-size: 8px;
+          }
+
+          .hero-floating-badge p {
+            font-size: 6px;
+          }
+
+          .hero-video-number {
+            right: 12px;
+            bottom: -8px;
+            font-size: 14px;
+          }
+
+          .video-decoration {
+            width: 60px;
+            height: 60px;
+          }
+
+          .hero-bottom-strip {
+            min-height: 35px;
+            padding: 0 4%;
+            font-size: 7px;
+            letter-spacing: 0.5px;
+          }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
           .hero-content,
           .hero-video-section {
             animation: none;
@@ -845,11 +1111,8 @@ function Hero() {
           .hero-secondary {
             transition: none;
           }
-
         }
-
       `}</style>
-
     </section>
   );
 }
